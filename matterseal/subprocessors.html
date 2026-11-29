@@ -15,10 +15,10 @@
 
     <main>
       <h1>MatterSeal hosted service: subprocessors</h1>
-      <p class="meta">Last updated November 24, 2026 · Draft pending legal review</p>
+      <p class="meta">Last updated November 29, 2026 · Draft pending legal review</p>
 
       <p>This list is part of our <a href="data-processing.html">data processing agreement</a>. We'll email each customer's account owner at least 30 days before adding or replacing a subprocessor, and you can object as that agreement explains. If we must add or replace one sooner, to protect your data or keep MatterSeal running, we'll tell you as soon as we can, and you can object in the same way.</p>
-      <p>When we host MatterSeal for your firm, we run it in a Google Cloud project we set up for your firm alone. A subprocessor is a company we use that may process your firm's data on our behalf.</p>
+      <p>When we host MatterSeal for your firm, we run it in a Google Cloud project we set up for your firm alone. Pangur Labs' sign-up and sign-in service runs in us-west1 (Oregon) for every firm; it holds account details, not matter records. A subprocessor is a company we use that may process your firm's data on our behalf.</p>
       <h2 id="our-subprocessors">Our subprocessors</h2>
       <div class="table-wrap">
       <table>
@@ -35,7 +35,7 @@
       <td>Google LLC (Google Cloud)</td>
       <td>Runs your firm's MatterSeal project: the engine (Cloud Run), matter records (Firestore), documents being worked on and backups (Cloud Storage), keys and sign-in grants (Secret Manager, Cloud KMS), background work (Cloud Tasks) and service logs (Cloud Logging)</td>
       <td>Everything the engine stores or works with for your firm</td>
-      <td>United States (the engine, records and backups are in us-west1, Oregon)</td>
+      <td>United States (the engine, records and backups are in the region the firm picks: us-west1 Oregon, us-central1 Iowa or us-east4 Northern Virginia, with backups also in a second US region)</td>
       </tr>
       <tr class="even">
       <td>TypeSafe AI (Jev email classifier)</td>
