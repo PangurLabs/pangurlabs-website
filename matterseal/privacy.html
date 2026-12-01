@@ -15,7 +15,7 @@
 
     <main>
       <h1>MatterSeal privacy policy (hosted service)</h1>
-      <p class="meta">Last updated November 25, 2026</p>
+      <p class="meta">Last updated December 1, 2026</p>
 
       <p>This is the privacy policy for hosted MatterSeal, and the one the MatterSeal Google app links to. Firms that run MatterSeal in their own Google Cloud project are covered by the <a href="../privacy.html">self-hosted privacy policy</a>.</p>
       <h2 id="who-we-are">Who we are</h2>
@@ -25,7 +25,7 @@
       <ul>
       <li>We run MatterSeal for your firm in a Google Cloud project we set up for your firm alone, in the United States. Your mail, events and documents stay in your Google account. The matter records MatterSeal keeps are stored in your firm's project.</li>
       <li>We process that information only to provide MatterSeal to you, as your service provider, under our <a href="data-processing.html">data processing agreement</a>.</li>
-      <li>When your firm wants our help, your owner or an admin can give Pangur Labs access for up to 72 hours. It lets us view your engine's logs and health, never your database, documents or mail, and every grant is in your firm's audit log. A person at Pangur Labs opens your firm's information only when your firm asks us to for a specific problem, to stop an active security threat, or when the law requires it, and we tell you when that happens unless the law forbids it.</li>
+      <li>To keep the service working, Pangur Labs can always view your engine's logs, running state and monitoring, and can run one of your engine's own scheduled jobs early. That never opens your database, documents or mail. A person at Pangur Labs opens your firm's information itself only when your firm asks us to for a specific problem, to stop an active security threat, or when the law requires it, and we tell you when that happens unless the law forbids it. The way we do it is a request that names the person, the reason and the hours (1 to 72): your owner or an admin approves or refuses it in the app, approved access is read-only and ends by itself, and each request, answer and end is in your firm's audit log.</li>
       <li>Some information goes to other services when you use the features that need them: part of each new email to our email classifier when mail sorting is on, and the email or filing being worked on to your firm's AI service on matters where you turn AI on, either the one MatterSeal provides or your firm's own. Each is listed below, with exactly what goes.</li>
       <li>We never sell your information, use it for advertising, or use it to train AI models.</li>
       </ul>
@@ -56,7 +56,7 @@
       </tr>
       <tr class="even">
       <td>Google Workspace audit reports (only if your firm turns on the Workspace Drive log)</td>
-      <td>To copy Google Workspace's record of who viewed, downloaded, printed, edited, shared, moved or deleted your matters' documents and folders into your firm's audit log. MatterSeal asks for this permission only after your firm's owner or an admin turns on the Workspace Drive log in Settings &gt; Google Drive and your firm's Google account, which must be a Workspace super admin, signs in again. MatterSeal reads only the Drive events in this report. Google returns the Drive events for your whole Workspace; MatterSeal keeps only those on your matters' documents and folders and discards the rest.</td>
+      <td>To copy Google Workspace's record of who viewed, downloaded, printed, edited, shared, moved or deleted your matters' documents and folders into your firm's audit log. MatterSeal asks for this permission only after your firm's owner or an admin turns on the Workspace Drive log in Settings &gt; Google Drive and your firm's Google account, which needs a Workspace admin role with the Reports privilege (a super admin has it), signs in again. MatterSeal reads only the Drive events in this report. Google returns the Drive events for your whole Workspace; MatterSeal keeps only those on your matters' documents and folders and discards the rest.</td>
       </tr>
       <tr class="odd">
       <td>Your name and email address</td>
@@ -66,6 +66,7 @@
       </table>
       </div>
       <p><strong>How it's handled.</strong> The sign-in grant that lets the engine reach your Gmail is stored sealed in your firm's project. During setup it waits briefly in our hosting project and is deleted there as soon as your firm's engine has it. Mail, events and documents are read from your Google account when MatterSeal needs them. The engine keeps matter records (which messages, events and documents belong to which matter, deadlines, notes and drafts) and working copies of documents in your firm's project, and backs them up there.</p>
+      <p><strong>Who at your firm sees it.</strong> Inside MatterSeal, mail from your own mailbox is seen only by you, except messages you add to a matter, which that matter's people see. If you choose Share with the firm for your mailbox in Settings &gt; Mail, or your firm adds a shared mailbox such as one for consultation requests, it is seen by the members of your firm that the mailbox's settings allow (everyone in the firm until someone narrows it). MatterSeal never shows Google user data to anyone outside your firm.</p>
       <p><strong>Workspace Drive log.</strong> For each event it keeps, MatterSeal records the person's email address, what they did and when, the file or folder's name and Drive ID, and any person the item was shared with and its sharing setting. These entries are kept in your firm's audit log in your firm's project. Turning the log off stops MatterSeal reading it. To remove the permission as well, remove the MatterSeal app from your Google account permissions, which also ends MatterSeal's other access to that account.</p>
       <p><strong>Protected copies.</strong> If your firm turns this on in Settings &gt; Backups, MatterSeal protects against ransomware and lost files by copying every version of each matter document, encrypted, into locked backup storage in your firm's project. Nobody can change or delete a copy until your firm's lock period ends, so the copies remain even if the document is changed or deleted in Drive. Protected copies are off unless your firm turns them on. Either way, MatterSeal checks changed matter documents for signs of ransomware, and keeps no copy for that check.</p>
       <h2 id="google-api-services-user-data-policy">Google API Services User Data Policy</h2>
@@ -92,7 +93,7 @@
       <tr class="odd">
       <td>Google Cloud (our subprocessor)</td>
       <td>Always</td>
-      <td>Your firm's project runs on it: the engine, matter records, working copies and backups, in Google's us-west1 region (Oregon).</td>
+      <td>Your firm's project runs on it: the engine, matter records, working copies and backups, in the Google Cloud region in the United States that your firm's owner picks when the firm is set up: Oregon (us-west1), Iowa (us-central1) or Northern Virginia (us-east4). We suggest the one nearest your office. Backup copies are also kept in a second United States region, where a standby can take over if the first fails. Your firm's data is never kept outside the United States.</td>
       </tr>
       <tr class="even">
       <td>TypeSafe AI (Jev email classifier, our subprocessor)</td>
@@ -135,7 +136,7 @@
       <li><strong>Usage counts.</strong> Seats in use and the number of emails sorted each month, to bill you and apply the sorting limit. They contain no content.</li>
       <li><strong>Service health.</strong> Whether your engine is running, its errors, and how busy it is, so we can keep it working. We don't use these logs to look at what's in your matters.</li>
       <li><strong>Update checks.</strong> The MatterSeal apps check for new versions by downloading a small file from our update storage, which Google Cloud hosts for us. That request carries your IP address and the app version. The apps send no analytics or crash reports.</li>
-      <li><strong>Support you ask for.</strong> If you email us, share your screen, send a log or screenshot, or give us Pangur Labs access (up to 72 hours, logs and health only), we see what you share and use it only to help you. We ask you to leave client information out where you can.</li>
+      <li><strong>Support you ask for.</strong> If you email us, share your screen, send a log or screenshot, or approve a request from us to read your firm's information (1 to 72 hours, read-only), we see what you share or approve and use it only to help you. We ask you to leave client information out where you can.</li>
       <li><strong>Email you send us.</strong> We keep your message and contact details to reply.</li>
       <li><strong>Billing.</strong> Stripe, our payment processor, collects payment details at checkout and on its billing page, under <a href="https://stripe.com/privacy">Stripe's privacy policy</a>. We keep the billing contact, seat count and payment history. We never see full card numbers.</li>
       <li><strong>Our websites.</strong> They use no cookies. Cloudflare Web Analytics counts page views without cookies and without following individual visitors; for each visit Cloudflare receives the page address, the referring site, browser details and IP address. Our web host sees standard request logs (IP address, page, browser), and fonts loaded from Google Fonts see the same.</li>
@@ -146,6 +147,7 @@
       <h2 id="keeping-and-deleting-data">Keeping and deleting data</h2>
       <ul>
       <li><strong>While you subscribe</strong>, your firm's information is kept as long as your firm keeps it in MatterSeal. Deleting something in MatterSeal removes it from the engine's records; backups that held it expire on their retention schedule (90 days by default, or the period your firm locked).</li>
+      <li><strong>Support requests</strong> you send from the Help panel are erased 90 days after they close. You can erase one sooner from the Help panel, and your account's admins can erase any of your account's requests. All of them are erased when your account is deleted.</li>
       <li><strong>When you leave</strong>, you have 30 days to export everything or move the project into your firm's own Google Cloud organization, after which we remove all our permissions on it. Otherwise we delete the project: we destroy its secrets and backup keys first, confirm in writing, and Google purges it within about 30 days. Locked backups stay until their period ends (90 days by default), unreadable because their keys are gone. Your mail, events and documents stay in your Google account.</li>
       <li><strong>To end MatterSeal's access to your Google account</strong> at any time, remove the MatterSeal app from your <a href="https://myaccount.google.com/permissions">Google account permissions</a>.</li>
       <li><strong>To ask us to delete</strong> your firm's information or your own, write to <a href="mailto:privacy@pangurlabs.com">privacy@pangurlabs.com</a>. We'll confirm when it's done.</li>

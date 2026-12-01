@@ -15,7 +15,7 @@
 
     <main>
       <h1>MatterSeal data processing agreement</h1>
-      <p class="meta">Last updated November 24, 2026 · Draft pending legal review</p>
+      <p class="meta">Last updated November 29, 2026 · Draft pending legal review</p>
 
       <p>This agreement is part of the <a href="terms.html">MatterSeal hosted terms of service</a>. It applies whenever Pangur Labs hosts MatterSeal for your firm.</p>
       <p><strong>Between</strong> Pangur Labs LLC, a Washington limited liability company ("Pangur Labs", "we"), and the law firm or lawyer that subscribes to hosted MatterSeal ("Firm", "you").</p>
@@ -25,7 +25,7 @@
       <h2 id="2-where-firm-data-is-kept">2. Where Firm Data is kept</h2>
       <ul>
       <li><strong>In your Google account.</strong> Your mail stays in Gmail, events in Google Calendar and documents in Google Drive. MatterSeal reads and organizes them through the MatterSeal Google app you sign in with.</li>
-      <li><strong>In a Google Cloud project we run for your firm alone.</strong> The engine, its matter records, its working copies and its backups are in a Google Cloud project we set up for your firm and no one else, in the United States (Google's us-west1 region, Oregon). We pay Google for it. No other firm's data is in it.</li>
+      <li><strong>In a Google Cloud project we run for your firm alone.</strong> The engine, its matter records, its working copies and its backups are in a Google Cloud project we set up for your firm and no one else, in the United States, in the Google Cloud region your firm's owner picks at setup (Oregon, Iowa or Northern Virginia). Backup copies are also kept in a second United States region, where a standby can take over if the first fails. Settings &gt; System status in the app shows which regions your firm uses, and your firm's audit log records it and any change. We pay Google for it. No other firm's data is in it.</li>
       </ul>
       <p>We won't move Firm Data outside the United States without your written consent.</p>
       <h2 id="3-what-we-do-with-firm-data">3. What we do with Firm Data</h2>
@@ -39,9 +39,9 @@
       <h2 id="4-who-at-pangur-labs-can-reach-your-project">4. Who at Pangur Labs can reach your project</h2>
       <ul>
       <li><strong>Automated systems</strong> set up, update, back up and watch over your project. They work on Firm Data without a person reading it.</li>
-      <li><strong>Support access.</strong> When your firm wants our help, your account owner or an admin turns on Pangur Labs access in Settings &gt; System status, for 24 or 72 hours, and can end it early with End now. It lets us <strong>view</strong> your engine's service logs, its running state, its scheduled and background work, and its monitoring. It never opens your database, your documents or your mail. It ends by itself when the time runs out. Each grant and each end is written to your firm's audit log, and the app shows who gave access and until when.</li>
-      <li><strong>Firm Data itself</strong> (your matter records, documents and mail) is opened by a person at Pangur Labs only when your firm asks us to for a specific problem, to stop an active security threat to your firm or the service, or when the law requires it. We tell you each time, unless the law forbids it.</li>
-      <li><strong>What we can technically do.</strong> We run the Google Cloud organization your project lives in, so our administrators could give themselves access to your project outside these steps, and our setup service owns your project so it can build and update it. We use that power only as this section allows. Google's Cloud Audit Logs record any such access, and we'll show you those records for your project on request.</li>
+      <li><strong>Support access.</strong> To keep the service working, Pangur Labs can at any time <strong>view</strong> your engine's service logs, its running state, its scheduled and background work, and its monitoring, and can run one of your engine's own scheduled jobs early. This is always on for a hosted firm: your firm doesn't turn it on or off. It never opens your database, your documents or your mail.</li>
+      <li><strong>Firm Data itself</strong> (your matter records, documents and mail) is opened by a person at Pangur Labs only when your firm asks us to for a specific problem, to stop an active security threat to your firm or the service, or when the law requires it. We tell you each time, unless the law forbids it. The way we do it is a data request: it names the person, the reason and the hours (1 to 72), and your account owner or an admin approves or refuses it in the app. Approval gives that person read-only access to your database and stored files, which ends by itself when the time runs out and which you can end sooner. Each request, answer and end is written to your firm's audit log.</li>
+      <li><strong>What we can technically do.</strong> We run the Google Cloud organization your project lives in, so our administrators could give themselves access to your project outside these steps, and our setup service owns your project so it can build and update it. We use that power only as this section allows. Google's Cloud Audit Logs record a change of permissions on your project, and reads of your data by anyone other than your engine's own service accounts. They don't record reads made by code running as those accounts. We'll show you those records for your project on request.</li>
       <li>Everyone at Pangur Labs who can reach the service is bound by confidentiality, signs in with two-step verification, and gets only the access their work needs.</li>
       </ul>
       <h2 id="5-subprocessors">5. Subprocessors</h2>
@@ -105,9 +105,9 @@
       <ul>
       <li><strong>One project per firm.</strong> Each hosted firm has its own Google Cloud project, its own database, its own storage and its own keys. No firm's data is in another firm's project.</li>
       <li><strong>Encryption.</strong> All connections use TLS. Google encrypts everything at rest. Keys and sign-in grants your firm adds are sealed with a key held in your project. Backups are encrypted and signed with keys in your project.</li>
-      <li><strong>Least access.</strong> The engine runs as its own service account with only the permissions it needs. Your account owner is not given control of the project, only what Settings &gt; Firm setup needs (adding the recovery kit and locking backups). Pangur Labs support access is read-only, time-limited and set out in section 4.</li>
+      <li><strong>Least access.</strong> The engine runs as its own service account with only the permissions it needs. Your account owner is not given control of the project, only what Settings &gt; Firm setup needs (adding the recovery kit and locking backups). Pangur Labs' access is set out in section 4.</li>
       <li><strong>Sign-in.</strong> People at your firm sign in with their Google accounts. Pangur Labs staff accounts use two-step verification.</li>
-      <li><strong>Backups.</strong> Hourly backups go to a storage bucket in your project with a retention period, which your firm can lock so nobody, including us, can delete a backup early.</li>
+      <li><strong>Backups.</strong> Backups run every 15 minutes and go to a storage bucket in your project with a retention period, which your firm can lock so nobody, including us, can delete a backup early.</li>
       <li><strong>Logs.</strong> The engine keeps an audit log of who did what in your firm. Service logs record health and errors.</li>
       <li><strong>Updates.</strong> Engine updates come only from Pangur Labs' release feed, and the updater rolls an update back if it fails.</li>
       <li><strong>People.</strong> Everyone at Pangur Labs with access is bound by confidentiality and follows section 4.</li>

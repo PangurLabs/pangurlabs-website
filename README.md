@@ -13,6 +13,7 @@ Plain static HTML and CSS: no framework, no build step, no JavaScript.
 | `support.html` | Support contact and FAQ                                   |
 | `privacy.html` | Privacy policy (MatterSeal; linked from every page)      |
 | `privacy-apple.html` | Privacy policy for the App Store apps (DockStick), unlinked |
+| `matterseal/index.html` | MatterSeal product page (also the home page Google's app review reads); its own stylesheet `matterseal/site.css`, app pictures in `matterseal/img/app/` (light and dark) |
 | `matterseal/privacy.html` | Hosted MatterSeal privacy policy (the Google sign-in app links here) |
 | `matterseal/terms.html` | Hosted MatterSeal terms of service |
 | `matterseal/data-processing.html` | Hosted MatterSeal data processing agreement |
