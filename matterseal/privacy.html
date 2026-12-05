@@ -75,7 +75,7 @@
       <li>It is not used for advertising, and it is not sold.</li>
       <li>We transfer or share it with third parties only in these cases: with the services listed under "Services that receive information", and only what they need to provide or improve the user-facing features you use; when the law requires it; to protect security, such as investigating abuse; and, if Pangur Labs is merged, acquired or sells its assets, with the new owner only after getting your explicit prior consent.</li>
       <li>No person at Pangur Labs reads it, except when your firm agrees to it for a specific support problem (your firm starts that access in Settings, with a reason, and it ends by itself), when needed for security (such as investigating abuse), or as required by law.</li>
-      <li>It is never used to develop, improve or train generalized AI or machine-learning models. Each AI service that receives it is on terms that forbid that: Jev, TypeSafe AI's email classifier, which also keeps no copy; Claude through Anthropic's commercial API, when MatterSeal provides your firm's AI; and, for a firm that uses its own AI, Vertex AI in the firm's own Google Cloud project.</li>
+      <li>It is never used to develop, improve or train generalized AI or machine-learning models. Each AI service that receives it is on terms that forbid that: Jev, TypeSafe AI's email classifier, which also keeps no copy; Claude through Anthropic's commercial API, when MatterSeal provides your firm's AI; and, for a firm that uses its own AI, Vertex AI in the firm's own Google Cloud project; meaning-based search uses Vertex AI embeddings in your firm's dedicated Google Cloud project.</li>
       <li>MatterSeal makes no aggregated or anonymized data sets from Google user data. The only figure taken from it is the monthly count of emails sorted, which holds no content and is used for billing and the sorting limit.</li>
       </ul>
       <h2 id="services-that-receive-information">Services that receive information</h2>
@@ -101,8 +101,31 @@
       </tr>
       <tr class="odd">
       <td>Your firm's AI service: Claude from Anthropic, provided by MatterSeal (our subprocessor), or, for a firm that uses its own AI, Vertex AI in the firm's own Google Cloud project</td>
-      <td>Only on matters where AI is turned on, and only one service at a time</td>
-      <td>Only what the feature needs. <strong>Filing analysis:</strong> the court filing's PDFs and the notice's case details (court, case number, parties, dates). <strong>Reply drafts</strong>, only after an attorney turns on client replies: the client's email and up to 7 earlier messages in its thread, the matter's name, type, stage, people and upcoming dates, and your firm's style notes and signature. Sorting incoming mail never uses it.</td>
+      <td>Only while your firm has an AI service set up, and only one at a time. Never on a matter whose AI setting is Off. Features that run on their own need the feature turned on and the matter's AI setting On (or a person's approval on an Ask matter). Meeting briefings (outside of AI-On matter records), guest lookups, unfiled email drafts or edits, call log import and settings tools aren't tied to a matter.</td>
+      <td>Only what the feature needs.<br><strong>On its own</strong> (court filing analysis runs once AI is set up; the other features below start off):
+      <ul>
+      <li><strong>Court filing analysis:</strong> when a court notice arrives, the filing's PDFs, the email's subject, the notice's case details and docket text, and the matched matter's name.</li>
+      <li><strong>Client reply drafts</strong>, only after an attorney turns them on: when a client writes, their email and up to 7 earlier messages in its thread, the matter's details and memory notes (never internal strategy), and your firm's style notes and signature.</li>
+      <li><strong>Matter memory:</strong> the matter's name and the same filing text or email thread, to pick facts worth keeping and check each one.</li>
+      <li><strong>Meeting briefings prepared ahead</strong> (1 to 2 hours before): outside guests' names and email addresses, their contact details, conflict-check results and firm notes about them, and, for matters whose AI setting is On, the matter's name, next deadlines and recent filed email subjects and snippets.</li>
+      <li><strong>Court-date prep prepared ahead</strong> (the business day before a hearing, trial or conference): the court date, the matter's details, deadlines and memory notes, firm notes on the judge and opposing counsel, and recent filed email subjects.</li>
+      <li><strong>Public guest lookup prepared ahead</strong> (each morning): see below.</li>
+      </ul>
+      <strong>Only when a person asks:</strong>
+      <ul>
+      <li><strong>Ask AI, document drafts and AI skills:</strong> what the person types, the Drive documents they choose (and, for drafts, the firm's template), the matter's details and memory notes, and, for work that stays inside the firm, firm notes on the judge or opposing counsel.</li>
+      <li><strong>Reply drafts on any email:</strong> the email and up to 7 earlier messages in its thread, any instructions typed, style notes and signature, and, if it is filed to one matter, that matter's details and memory notes (never internal strategy). "Shorten" and "Use plainer words" send only the person's own draft.</li>
+      <li><strong>Meeting briefings, court-date prep and public guest lookup:</strong> the same as above.</li>
+      <li><strong>Call log import:</strong> the file's column headings and up to three rows, with phone numbers, names and other text masked first.</li>
+      <li><strong>Settings tools</strong> (rewording the firm's AI instructions, describing a workflow or intake rule): only those settings and what the person types, no client or matter information.</li>
+      </ul>
+      <strong>Public guest lookup</strong>, if your firm turns it on: only a guest's name and their company's email domain go to Claude's web search, never for guests on EU, EEA or UK email domains.<br>
+      Sorting incoming mail never uses it.</td>
+      </tr>
+      <tr class="even">
+      <td>Meaning-based search: Vertex AI text embeddings (Google), in your firm's dedicated Google Cloud project</td>
+      <td>Only if your firm turns on meaning-based search (excluding any items or matters left out of search)</td>
+      <td>Search queries you type, plus the text of matters, contacts, open Queue items (including email subjects, senders and snippets), filed emails (subject, people and opening lines) and readable Drive documents in matter folders, turned into numbers that let MatterSeal find related items. Under Google Cloud's terms, Google doesn't train on it.</td>
       </tr>
       <tr class="even">
       <td>Zoom</td>
