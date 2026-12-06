@@ -15,7 +15,7 @@
 
     <main>
       <h1>MatterSeal privacy policy (hosted service)</h1>
-      <p class="meta">Last updated December 4, 2026</p>
+      <p class="meta">Last updated December 5, 2026</p>
 
       <p>This is the privacy policy for hosted MatterSeal, and the one the MatterSeal Google app links to. Firms that run MatterSeal in their own Google Cloud project are covered by the <a href="../privacy.html">self-hosted privacy policy</a>.</p>
       <h2 id="who-we-are">Who we are</h2>
@@ -136,6 +136,11 @@
       <td>Twilio (texting, our subprocessor)</td>
       <td>Only if your firm adds texting</td>
       <td>The texts your firm sends and receives on its MatterSeal number: the phone numbers, the words and any pictures, and whether each text was delivered. MatterSeal copies each text into your firm's project and then deletes its words and pictures from Twilio once Twilio no longer needs them to deliver it.</td>
+      </tr>
+      <tr class="odd">
+      <td>Didit (photo ID check, our subprocessor)</td>
+      <td>Only on a matter where your firm asks a client for a photo ID check in the client portal, and only after the client agrees</td>
+      <td>A photo of the client's driver's license or passport and a short live selfie. Once Didit decides, MatterSeal asks Didit to erase them, along with the face data and what it read from the ID. Your firm's project keeps only the result: passed, needs review or failed, the name on the ID and whether it matches.</td>
       </tr>
       <tr class="odd">
       <td>Court websites</td>

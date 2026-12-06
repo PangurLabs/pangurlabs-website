@@ -15,7 +15,7 @@
 
     <main>
       <h1>MatterSeal hosted service: subprocessors</h1>
-      <p class="meta">Last updated November 29, 2026 · Draft pending legal review</p>
+      <p class="meta">Last updated December 5, 2026 · Draft pending legal review</p>
 
       <p>This list is part of our <a href="data-processing.html">data processing agreement</a>. We'll email each customer's account owner at least 30 days before adding or replacing a subprocessor, and you can object as that agreement explains. If we must add or replace one sooner, to protect your data or keep MatterSeal running, we'll tell you as soon as we can, and you can object in the same way.</p>
       <p>When we host MatterSeal for your firm, we run it in a Google Cloud project we set up for your firm alone. Pangur Labs' sign-up and sign-in service runs in us-west1 (Oregon) for every firm; it holds account details, not matter records. A subprocessor is a company we use that may process your firm's data on our behalf.</p>
@@ -45,14 +45,8 @@
       </tr>
       <tr class="even">
       <td>Anthropic, PBC (Claude)</td>
-      <td>The AI service MatterSeal provides, when your firm chooses Claude and doesn't use its own key, only on matters where AI is turned on</td>
+      <td>The AI service MatterSeal provides, unless your firm uses its own AI, only on matters where AI is turned on</td>
       <td><strong>Filing analysis:</strong> the filing's PDFs and the notice's case details. <strong>Reply drafts</strong>, only after an attorney turns on client replies: the client's email, up to 7 earlier messages in its thread, the matter's details, and your firm's style notes and signature.</td>
-      <td>United States</td>
-      </tr>
-      <tr class="odd">
-      <td>OpenAI, L.L.C.</td>
-      <td>The AI service MatterSeal provides, when your firm chooses OpenAI and doesn't use its own key, only on matters where AI is turned on</td>
-      <td>The same as for Anthropic, above.</td>
       <td>United States</td>
       </tr>
       <tr class="even">
@@ -60,6 +54,12 @@
       <td>Sends and receives your firm's texts, only if your firm adds texting</td>
       <td>The phone numbers, words and pictures of each text, and its delivery status. MatterSeal deletes the words and pictures from Twilio once each text is delivered and copied to your firm's project.</td>
       <td>United States</td>
+      </tr>
+      <tr class="odd">
+      <td>Didit (photo ID check)</td>
+      <td>Checks a client's photo ID in the client portal, only on a matter where your firm asks for an ID check, and only after the client agrees</td>
+      <td>A photo of the client's driver's license or passport and a short live selfie. Once Didit decides, MatterSeal asks Didit to erase them, along with the face data and what it read from the ID. Your firm's project keeps only the result.</td>
+      <td>To be confirmed in our agreement with Didit</td>
       </tr>
       </tbody>
       </table>
@@ -77,7 +77,7 @@
       </thead>
       <tbody>
       <tr class="odd">
-      <td>Your AI service, one at a time, when your firm uses its own key: Anthropic (Claude), Google (Gemini) or OpenAI. Without your own key, MatterSeal provides it: see Anthropic and OpenAI above, and Gemini runs in your firm's Google Cloud project.</td>
+      <td>Your own AI, when your firm uses it: Claude or Gemini through Vertex AI in a Google Cloud project your firm owns, one at a time. Otherwise MatterSeal provides Claude: see Anthropic above.</td>
       <td>Only on matters where AI is turned on</td>
       <td><strong>Filing analysis:</strong> the filing's PDFs and the notice's case details. <strong>Reply drafts</strong>, only after an attorney turns on client replies: the client's email, up to 7 earlier messages in its thread, the matter's details, and your firm's style notes and signature.</td>
       </tr>
