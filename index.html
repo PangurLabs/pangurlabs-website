@@ -3,99 +3,234 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MatterSeal · Matter management for law firms · Pangur Labs</title>
-  <meta name="description" content="Pangur Labs LLC builds MatterSeal, matter management for law firms on Google Workspace: mail, calendar and files organized into matters, with court deadlines a person confirms. Runs on Google Cloud, one project per firm.">
-  <link rel="stylesheet" href="style.css?v=2026-12-08">
+  <title>MatterSeal · Matter management for law firms on Google Workspace</title>
+  <meta name="description" content="MatterSeal sorts a law firm's Google Workspace mail, calendar and files into matters, with court deadlines a person confirms, AI under your control, and a Google Cloud project for your firm alone. Made by Pangur Labs.">
+  <meta name="theme-color" content="#2c5b8a" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10161e" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://pangurlabs.com/">
+  <link rel="icon" href="matterseal/img/seal-64.png" type="image/png">
+  <link rel="stylesheet" href="matterseal/site.css?v=2026-12-08">
 </head>
 <body>
-  <div class="wrap wide">
-    <main>
-      <h1>MatterSeal</h1>
-      <p class="tagline">Matter management for law firms that run on Google Workspace. Made by Pangur Labs.</p>
-
-      <p>MatterSeal turns the email, calendar and documents a law firm already keeps in Google Workspace into organized matters (a law firm's word for a case or client project). It reads court notices, works out the deadlines that follow from court rules for the courts it covers, and asks a person at the firm to confirm each one. Every firm's records are kept in a Google Cloud project used by that firm alone.</p>
-
-      <p><a class="button" href="matterseal/index.html">See how MatterSeal works</a></p>
-
-      <h2>Your firm's information stays yours</h2>
-      <p>MatterSeal is built so that only your firm can reach your firm's records.</p>
-      <ul>
-        <li><strong>Your own Google Cloud project.</strong> Each firm gets its own project, database and encryption keys, never shared with another firm. Your mail, calendar and files stay in your firm's Google Workspace.</li>
-        <li><strong>We read your data only when you say so.</strong> Looking at your firm's records for a specific problem needs an owner or admin at your firm to turn on read-only support access for one person, for a limited time. Every read is in your audit log.</li>
-        <li><strong>Reads are recorded, and you are told.</strong> Reads of your database, stored files and secrets by anyone but your firm's own server go in a log that no one can change or shorten, and your admins are alerted to any read they didn't approve.</li>
-        <li><strong>Backups you can count on.</strong> Encrypted backups every 15 minutes, checked, and lockable so no one can change or delete them. An alert when many documents change at once.</li>
-        <li><strong>Releases anyone can check.</strong> Every release is signed and written to a public transparency log, and your firm's server installs only releases that are in it.</li>
-        <li><strong>Several admins, every change recorded.</strong> Any change to who is an admin is recorded and emailed to all of them.</li>
-      </ul>
-
-      <h2>AI your firm controls</h2>
-      <p>MatterSeal's AI does the reading and first drafting. Your lawyers decide.</p>
-      <ul>
-        <li>Summarizes court filings, answers questions about a document, and drafts replies for a lawyer to edit and approve. AI never sends email.</li>
-        <li>For each matter, AI is on, asks first or off. When you ask AI about a document you choose which documents it sees and the cost is shown first. Your firm sets a monthly AI budget per firm and per person.</li>
-        <li>MatterSeal provides Claude, from Anthropic, and bills your firm for what it uses, or your firm can use its own Claude or Gemini in its own Google Cloud project.</li>
-        <li>MatterSeal picks the case, statute and court rule citations out of a filing by pattern matching, not AI, and lists each with links to look it up in Westlaw, Lexis or Google Scholar. A lawyer checks each one and marks it checked. MatterSeal does not verify that a citation is real or still good law.</li>
-      </ul>
-
-      <h2>What MatterSeal does</h2>
-      <ul>
-        <li><strong>Court deadlines, confirmed by a person.</strong> Reads court notices, matches each to its matter and proposes the deadlines that follow from the court rules for the courts it covers. Each stays proposed until a person confirms it, and a court deadline nobody acknowledges goes to the next person on the firm's list.</li>
-        <li><strong>One page for every matter.</strong> Email, calendar events, Google Drive documents, contacts, parties and deadlines together.</li>
-        <li><strong>Mail sorted to matters.</strong> Incoming mail is sorted by matter and labelled in Gmail, and what MatterSeal can't place goes to a person's queue. A shared mailbox can be handled as a team, with a warning before two people answer the same message.</li>
-        <li><strong>Import the files you already have.</strong> In the desktop app, each file is checked for viruses and matched to its matter, and nothing is filed until a person presses File.</li>
-        <li><strong>Conflict checks, time and billing.</strong> Conflict checks show what they found and why, so a lawyer decides. Each person gets a work queue and a Today list.</li>
-      </ul>
-
-      <h2>See it working</h2>
-      <p>A tour of MatterSeal, under a minute long, recorded in the app with made-up sample data. There is no sound; captions explain each step.</p>
-      <div class="media">
-      <video class="demo" controls muted playsinline preload="metadata" width="1440" height="900" style="max-width:100%;height:auto" poster="matterseal/img/demo-poster.jpg">
-        <source src="matterseal/img/demo.mp4" type="video/mp4">
-        <a href="matterseal/img/demo.mp4">Download the tour (MP4)</a>
-      </video>
-      <div class="shots">
-        <figure><a href="matterseal/img/screen-ask.jpg"><img src="matterseal/img/screen-ask.jpg" alt="Ask AI about a notice to vacate with the hearing prep checklist skill picked and the cost shown" loading="lazy" width="1440" height="900" style="max-width:100%;height:auto"></a><figcaption>Pick a document and a skill, and see the cost before anything goes to AI.</figcaption></figure>
-        <figure><a href="matterseal/img/screen-answer.jpg"><img src="matterseal/img/screen-answer.jpg" alt="The AI answer to a question about a notice to vacate, written with the firm's hearing prep checklist skill" loading="lazy" width="1440" height="900" style="max-width:100%;height:auto"></a><figcaption>The answer, written with the firm's own skill, beside the document.</figcaption></figure>
-        <figure><a href="matterseal/img/screen-today.jpg"><img src="matterseal/img/screen-today.jpg" alt="MatterSeal's Today screen: today's hearings, deadlines and items waiting for review" loading="lazy" width="1440" height="900" style="max-width:100%;height:auto"></a><figcaption>Today: hearings, deadlines and what is waiting for each person.</figcaption></figure>
-        <figure><a href="matterseal/img/screen-filing.jpg"><img src="matterseal/img/screen-filing.jpg" alt="A court notice in the Queue, with the matter it matches and the docket entry laid out" loading="lazy" width="1440" height="900" style="max-width:100%;height:auto"></a><figcaption>A court notice, matched to its matter. Any deadline it proposes waits for a person to confirm it.</figcaption></figure>
-        <figure><a href="matterseal/img/screen-matters.jpg"><img src="matterseal/img/screen-matters.jpg" alt="The matters list beside one matter's page, with its stage, parties and items needing attention" loading="lazy" width="1440" height="900" style="max-width:100%;height:auto"></a><figcaption>Every matter, and one page for each: stage, parties, email, drafts and deadlines.</figcaption></figure>
-        <figure><a href="matterseal/img/screen-import.jpg"><img src="matterseal/img/screen-import.jpg" alt="MatterSeal's Import files screen: two files, the sure match ticked with the matter it was matched to and why" loading="lazy" width="1440" height="900" style="max-width:100%;height:auto"></a><figcaption>Import files: each is checked, matched to a matter, and filed only when a person presses File.</figcaption></figure>
-        <figure><a href="matterseal/img/screen-backups.jpg"><img src="matterseal/img/screen-backups.jpg" alt="The Backups settings: a backup every 15 minutes, each checked" loading="lazy" width="1440" height="900" style="max-width:100%;height:auto"></a><figcaption>Backups every 15 minutes, checked, and lockable against change or deletion.</figcaption></figure>
-      </div>
-      </div>
-
-      <h2>How it's built: one project per firm</h2>
-      <p>MatterSeal runs on Google Cloud. Each firm gets its own dedicated Google Cloud project, so one firm's records are kept apart from every other firm's. The <a href="matterseal/index.html#security">MatterSeal page</a> has the technical detail.</p>
-      <ul>
-        <li>It connects to your firm's Google Workspace mail, calendar and Drive, so new messages and changes show up in MatterSeal as they happen.</li>
-        <li>Backups are encrypted and kept in your firm's own project, protected by encryption keys and a recovery kit your firm keeps. Access credentials are kept in Google Cloud's secure vault.</li>
-        <li>AI is provided through MatterSeal, which bills the firm for what it uses, or your firm can use its own Claude or Gemini in its own Google Cloud project.</li>
-        <li>People use MatterSeal in a desktop app or a web browser. AI assistants such as Claude can also connect, with the firm's permission.</li>
-      </ul>
-
-      <h2>How firms pay</h2>
-      <p>A monthly subscription. Pangur Labs runs MatterSeal in a Google Cloud project set up for the firm, with Google Cloud costs included, or the firm runs it in a project it owns and pays Google directly. AI use is billed separately, and each firm pays for the AI service it uses.</p>
-
-      <h2>About Pangur Labs</h2>
-      <p>Pangur Labs LLC is a Washington limited liability company in Seattle. We build MatterSeal for law firms that run on Google Workspace, and we design it so a firm's information stays in the firm's own Google Cloud project, with keys held for that firm alone.</p>
-      <p>We aren't a law firm and we don't give legal advice. MatterSeal helps a lawyer keep track of work; the lawyer stays responsible for every deadline and filing.</p>
-      <p>The name comes from "Pangur Bán," a ninth-century Irish poem about a scholar and his cat, each absorbed in their own work.</p>
-
-      <h2>Contact</h2>
-      <p>To see a demo, or for any question, email <a href="mailto:hello@pangurlabs.com?subject=MatterSeal">hello@pangurlabs.com</a>.<br><a href="tel:+12068800519">(206) 880-0519</a><br>Pangur Labs LLC, Seattle, Washington, United States</p>
-    </main>
-
-    <footer>
-      <nav>
-        <a href="matterseal/index.html">MatterSeal</a>
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy</a>
-        <a rel="me" href="https://mastodon.social/@pangurlabs">Mastodon</a>
-        <a href="https://bsky.app/profile/pangurlabs.com">Bluesky</a>
+  <header class="topbar">
+    <div class="inner">
+      <a class="brand" href="./"><img src="matterseal/img/seal-64.png" alt="" width="34" height="34">MatterSeal</a>
+      <nav aria-label="Page">
+        <a class="hide-small" href="#features">Features</a>
+        <a class="hide-small" href="#security">Security</a>
+        <a class="hide-small" href="#google-access">Google access</a>
+        <a class="button" href="mailto:hello@pangurlabs.com?subject=MatterSeal%20demo">Ask for a demo</a>
       </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero band">
+      <div class="inner">
+        <p class="eyebrow">Matter management for law firms</p>
+        <h1>Your practice is already in Google Workspace. MatterSeal keeps every matter in order.</h1>
+        <p class="lead">Every email, meeting, document and court deadline on one page per matter. Your Google Workspace mail, calendar and files stay where they are, and your firm's records are kept in a Google Cloud project for your firm alone.</p>
+        <div class="actions">
+          <a class="button" href="mailto:hello@pangurlabs.com?subject=MatterSeal%20demo">Ask for a demo</a>
+          <a class="button" href="#sign-in">Sign in</a>
+          <a class="button ghost" href="#features">See what it does</a>
+        </div>
+        <p class="fine">For law firms that run their practice on Google Workspace. MatterSeal runs on Mac and in a web browser today. Versions for Windows and iPhone are in testing.</p>
+        <div class="shot"><picture><source srcset="matterseal/img/app/matter-dark.jpg" media="(prefers-color-scheme: dark)"><img src="matterseal/img/app/matter-light.jpg" alt="A matter page in MatterSeal: the case caption, its stage, what needs attention, its parties and its email" width="1400" height="1000"></picture></div>
+      </div>
+    </section>
+
+    <section class="band-strong" aria-label="What MatterSeal promises">
+      <div class="inner">
+        <ul class="promises">
+          <li><b>Your firm's own project</b><span>A Google Cloud project, database and keys for your firm alone.</span></li>
+          <li><b>Deadlines a person confirms</b><span>Nothing proposed by software counts until someone at your firm confirms it.</span></li>
+          <li><b>AI under your control</b><span>On, ask first or off, matter by matter. AI never sends email.</span></li>
+          <li><b>Backups every 15 minutes</b><span>Encrypted, checked, and lockable against change or deletion.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="inner">
+        <p class="eyebrow">What MatterSeal does</p>
+        <h2>One place for each matter, built on the tools you already use</h2>
+        <p class="lead">MatterSeal is matter management software for law firms that use Google Workspace. It sorts your email and helps you file it to the right client matter, keeps each matter's documents in your firm's own Google Drive, and puts court dates on your Google Calendar, marked proposed until a person confirms them.</p>
+        <div class="cards">
+          <div class="card"><h3>One page per matter</h3><p>Email, calendar events from your connected Google calendars, Drive documents with a preview, contacts, parties, deadlines and drafts. Reply and write new email from the matter.</p></div>
+          <div class="card"><h3>Mail sorted for you</h3><p>Incoming email is sorted and labelled in Gmail, and when someone files a message to its matter, Gmail shows that label too. What MatterSeal can't place goes to a work queue for a person.</p></div>
+          <div class="card"><h3>Court deadlines</h3><p>MatterSeal reads court notices, works out the deadlines that follow from the court rules your firm approves, and keeps each one proposed until a person confirms it.</p></div>
+          <div class="card"><h3>Import files into matters</h3><p>In the desktop app, bring in files from your computer. Each imported file is checked for viruses and matched to its matter; the sure matches come back ticked, so one press files them.</p></div>
+          <div class="card"><h3>Time and bills</h3><p>Timers and time entries with rates and billing codes, expenses, bills as PDFs sent from your own mailbox, and payments recorded against them.</p></div>
+          <div class="card"><h3>Today and the Queue</h3><p>Each person's hearings, deadlines and items waiting for them, on one page, and an optional weekly docket sign-off.</p></div>
+          <div class="card"><h3>Shared mailboxes, handled as a team</h3><p>For an address like info@ that several people watch: who is handling each conversation, whether it is open, waiting on them or done, who is replying right now, and a warning before two people send an answer to the same message. Notes the team writes on a conversation stay inside the firm.</p></div>
+          <div class="card"><h3>A look that suits your office</h3><p>Choose between Counsel, Wax Seal, Safe Harbor, Pleading Paper and a high-contrast look,, in light or dark.</p></div>
+          <div class="card"><h3>Conflict checks</h3><p>Across clients, former and prospective clients, opposing parties and their related companies. MatterSeal shows what it found and why; a lawyer decides.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="inner">
+        <div class="row">
+          <div>
+            <p class="eyebrow">Court notices</p>
+            <h2>Deadlines a person confirms</h2>
+            <p>When a court notice arrives, MatterSeal matches it to its matter and lays out the docket entry, the hearing, the courtroom and the judge. It proposes the deadlines that follow from the court's rules, and each stays marked as proposed until someone at your firm confirms it. A second person can check it again. If a court deadline isn't acknowledged in time, MatterSeal tells the next person on your firm's list.</p>
+            <p class="fine">Rules are built in for Washington state superior courts, including King County and the deadline to appeal; Oregon and California state trial and appellate courts; the federal district courts in Washington (Western District), Oregon and California (Northern, Central, Eastern and Southern Districts); and the Ninth Circuit. For other courts, MatterSeal still files the notice to its matter, and you enter the deadline yourself.</p>
+          </div>
+          <figure><picture><source srcset="matterseal/img/app/court-dark.jpg" media="(prefers-color-scheme: dark)"><img src="matterseal/img/app/court-light.jpg" alt="A court notice in MatterSeal's Queue, matched to its matter, with the docket entry, hearing, courtroom and judge laid out" width="1575" height="1150" loading="lazy"></picture></figure>
+        </div>
+
+        <div class="row flip">
+          <div>
+            <p class="eyebrow">AI under your control</p>
+            <h2>AI that works the way your firm does</h2>
+            <p>MatterSeal can summarize a court filing, answer a question about a document beside it, and draft a reply to a client for a lawyer to edit. For each matter, AI is on, asks first, or is off. When you ask AI about a document, you choose which documents to include and see what it will cost. Court filing analysis runs on its own on matters where AI is on; the other automatic AI features and meaning-based search are off until your firm turns them on.</p>
+            <ul>
+              <li>AI never sends email. A reply it drafts goes out only after someone at your firm approves and sends it (lawyers, unless your firm allows others).</li>
+              <li>MatterSeal picks the case, statute and court rule citations out of a filing by pattern matching, not AI, and lists each with links to look it up in Westlaw, Lexis or Google Scholar. A lawyer checks each one and marks it checked. MatterSeal does not verify that a citation is real or still good law.</li>
+              <li>MatterSeal provides Claude through Anthropic and bills your firm for what it uses, or your firm can use its own AI, Claude or Gemini through Vertex AI, in its own Google Cloud project (firms that run MatterSeal in their own project can also use their own API keys). You choose the AI version, and can set a monthly AI budget per firm and per person.</li>
+            </ul>
+          </div>
+          <figure><picture><source srcset="matterseal/img/app/skill-dark.jpg" media="(prefers-color-scheme: dark)"><img src="matterseal/img/app/skill-light.jpg" alt="Ask AI in MatterSeal: a notice to vacate beside the answer written with the firm's hearing prep checklist skill, with what it cost" width="1160" height="880" loading="lazy"></picture></figure>
+        </div>
+
+        <div class="row">
+          <div>
+            <p class="eyebrow">Import files</p>
+            <h2>Bring in the files you already have</h2>
+            <p>In the desktop app, pick files or a whole folder, or drop them on a matter. Every imported file is checked for viruses first. MatterSeal reads the case or matter number, the parties in a caption and the folder it came from, suggests the matter it belongs to and says why, and ticks the ones it is sure about; nothing on the Import screen is filed until a person presses File. Files dropped on a matter are filed there once the check passes.</p>
+          </div>
+          <figure><picture><source srcset="matterseal/img/app/import-dark.jpg" media="(prefers-color-scheme: dark)"><img src="matterseal/img/app/import-light.jpg" alt="MatterSeal's Import files screen: three files, the sure match ticked, each with the matter it was matched to and why" width="1400" height="625" loading="lazy"></picture></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="security">
+      <div class="inner">
+        <p class="eyebrow">Where your firm's information is kept</p>
+        <h2>A Google Cloud project for your firm alone</h2>
+        <p class="lead">Your mail, calendar and documents stay in your firm's Google Workspace. MatterSeal's matter records are kept in a Google Cloud project, database and storage set up for your firm alone, never shared with another firm.</p>
+        <div class="split">
+          <div><h3>You pick the region</h3><p>When your firm is set up, you choose where its data is kept in the United States: Oregon, Iowa or Northern Virginia. Backup copies are also kept in a second US region, where a standby can take over if the first fails. Your firm's stored data is never kept outside the United States. Firms that want their database to keep running even if a whole Google Cloud region fails can choose a database across two regions, Iowa and Northern Virginia, for an added monthly charge.</p></div>
+          <div><h3>Backups you can count on</h3><p>A backup every 15 minutes, encrypted, signed and checked, in storage your firm can lock so no one can change or delete a backup until it ages out. Once your firm makes a recovery kit, each backup can be opened with your firm's Cloud key or the kit. Restore one record or everything, and export all of your records at any time.</p></div>
+          <div><h3>A recovery kit only your firm can replace</h3><p>Changing the recovery kit is done in the app by an admin and recorded in your audit log. A new kit counts at once only with proof of the old kit or a second admin's approval; otherwise it waits seven days.</p></div>
+          <div><h3>Pangur Labs reads your data only when you say so</h3><p>To keep MatterSeal running we can see your server's logs and running state, which never opens your database, documents or mail. If we need to look at your firm's records for a specific problem, we ask by email or phone, and an owner or admin at your firm turns on support access in Settings &gt; Backups and help &gt; Support access for one Pangur Labs person, for 1 to 72 hours. It is read only, ends by itself or when you turn it off, and every read is in your audit log.</p></div>
+          <div><h3>Reads are recorded, and you are told</h3><p>Reads of your database, stored files and secrets by anyone but your firm's own server are recorded in a log in your firm's project that no one can change or shorten, and your owner and admins are alerted to any read they didn't approve.</p></div>
+          <div><h3>Releases you can check</h3><p>Every engine release is signed and written to Sigstore's public transparency log, and your firm's server installs only releases that are in that log. Anyone can see what was released and when.</p></div>
+          <div><h3>Several admins</h3><p>Your firm can have several admins, and any admin can add another, so day-to-day running doesn't depend on one person. Every change to who is an admin is recorded and emailed to all of them.</p></div>
+          <div><h3>Ransomware protection</h3><p>MatterSeal alerts you when many documents change at once, and if several files look scrambled or renamed by ransomware it stops changing Drive until an admin says it was them. Your firm can also turn on protected copies of every version of every matter document.</p></div>
+          <div><h3>Support requests erased</h3><p>Requests you send from the Help panel are erased 90 days after they close, and you can erase a closed request sooner.</p></div>
+          <div><h3>Health information mode</h3><p>For matters that hold clients' medical records: no mail goes to the email classifier, and those matters get no AI unless your firm confirms a business associate agreement with its AI service.</p></div>
+        </div>
+        <p class="fine" style="margin-top:2rem">The <a href="matterseal/privacy.html">privacy policy</a> lists every service that receives information and exactly what each receives, and the <a href="matterseal/data-processing.html">data processing agreement</a> lists our safeguards.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="inner">
+        <p class="eyebrow">How MatterSeal is built</p>
+        <h2>On Google Cloud, one firm to a project</h2>
+        <div class="split">
+          <div>
+            <ul class="checks">
+              <li>The MatterSeal server, written in Go, runs on Cloud Run in your firm's project and keeps matter records in Firestore.</li>
+              <li>It reads and files mail through the Gmail API, and Gmail tells it about new mail through Pub/Sub. It works with events through the Google Calendar API and with documents through the Google Drive API.</li>
+              <li>Keys are held in Cloud Key Management Service for your firm alone, and Google sign-in tokens and connection secrets are sealed in Secret Manager.</li>
+              <li>People use MatterSeal in a desktop app or a web browser. With your firm's permission, AI apps such as Claude can connect too, acting only as the person who connected them.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What MatterSeal doesn't do yet</h3>
+            <ul class="checks not">
+              <li>Trust accounting, or taking card payments from clients.</li>
+              <li>Calendars and documents outside Google (Microsoft 365 mailboxes can connect alongside Gmail).</li>
+              <li>Reading text from scanned documents.</li>
+              <li>Deadline rules for courts outside Washington, Oregon, California and the Ninth Circuit.</li>
+            </ul>
+            <h3 style="margin-top:1.75rem">How firms pay</h3>
+            <p>A monthly subscription. Pangur Labs runs a Google Cloud project for your firm with its hosting costs included (AI use and add-ons are billed separately), or your firm runs MatterSeal in a Google Cloud project it owns and pays Google directly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="google-access">
+      <div class="inner narrow">
+        <p class="eyebrow">Google access</p>
+        <h2>Why MatterSeal asks for access to your Google account</h2>
+        <p>A firm signs in to MatterSeal with its Google account. This is what each permission is for.</p>
+      <div class="table-wrap">
+      <table>
+      <thead>
+      <tr>
+      <th>Permission</th>
+      <th>What MatterSeal uses it for</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>Gmail: read, label and send</td>
+      <td>To show each matter's email, file messages to matters with labels, find court notices and deadlines, and send the replies and new messages a person at your firm writes or approves.</td>
+      </tr>
+      <tr>
+      <td>Google Calendar</td>
+      <td>To show each matter's events across your calendars, and add the events you create and the deadlines MatterSeal proposes or you confirm. MatterSeal makes its own Docket calendar for court dates, and never deletes your calendars or changes who they are shared with.</td>
+      </tr>
+      <tr>
+      <td>Google Drive: see, change and share files</td>
+      <td>To keep each matter's folder and documents, including filling document templates; to notice documents added, moved or deleted in those folders; to share large attachments and matter exports you send; and to check who can open matter files, so your firm is told when someone outside a matter can reach its documents, and access is removed on restricted matters. MatterSeal uses this permission only for its own folders and what is in them.</td>
+      </tr>
+      <tr>
+      <td>Google Workspace audit reports (only if your firm turns on the Workspace Drive log)</td>
+      <td>To copy Google Workspace's record of who viewed, downloaded, printed, edited, shared, moved or deleted your matters' documents and folders into your firm's audit log. MatterSeal asks for this permission only after your firm's owner or an admin turns the log on.</td>
+      </tr>
+      <tr>
+      <td>Your name and email address</td>
+      <td>To sign you in and record who did what in your firm's audit log.</td>
+      </tr>
+      </tbody>
+      </table>
+      </div>
+      <p>MatterSeal's use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements, for raw and derived user data alike. It is not used for advertising, not sold, and not used to train generalized AI models. The <a href="matterseal/privacy.html">privacy policy</a> says exactly which services receive which information.</p>
+
+      <h2 id="sign-in">Signing in</h2>
+      <p>Each firm has its own MatterSeal address, which its owner gets at setup (for example yourfirm.matterseal.com).</p>
+      <ol>
+        <li>Open your firm's MatterSeal address in a browser, which takes you straight to Google sign-in. Or open the MatterSeal app on your Mac, click <strong>My firm is already set up</strong>, then <strong>Sign in with Google</strong>.</li>
+        <li>Choose your work account.</li>
+        <li>To connect your firm's mailbox, calendar and Drive, the firm's owner goes to <strong>Settings &gt; Backups and help &gt; Connection</strong> and clicks <strong>Sign in to Google again</strong>. Google then shows each permission listed above.</li>
+      </ol>
+      <p>Don't know your firm's address? Ask your firm's owner, or email <a href="mailto:hello@pangurlabs.com?subject=MatterSeal%20sign-in">hello@pangurlabs.com</a>.</p>
+      </div>
+    </section>
+
+    <section class="band-strong cta">
+      <div class="inner narrow">
+        <h2>See MatterSeal with your own matters in mind</h2>
+        <p class="lead">We'll walk you through it with sample data and answer your questions about how your firm's information is kept.</p>
+        <p><a class="button" style="background:var(--band-strong-text);color:var(--band-strong);border-color:var(--band-strong-text)" href="mailto:hello@pangurlabs.com?subject=MatterSeal%20demo">Ask for a demo</a></p>
+        <p class="fine" style="color:var(--band-strong-muted)">Or email <a href="mailto:hello@pangurlabs.com?subject=MatterSeal">hello@pangurlabs.com</a> for help. Privacy questions: <a href="mailto:privacy@pangurlabs.com">privacy@pangurlabs.com</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <div>
+        <nav aria-label="Policies">
+          <a href="matterseal/privacy.html">Privacy policy</a>
+          <a href="matterseal/terms.html">Terms of service</a>
+          <a href="matterseal/data-processing.html">Data processing agreement</a>
+          <a href="matterseal/subprocessors.html">Subprocessors</a>
+          <a href="support.html">Support</a>
+        </nav>
+        <p>MatterSeal is made by <a href="./">Pangur Labs LLC</a>. Pangur Labs isn't a law firm and doesn't give legal advice. MatterSeal helps a lawyer keep track of work; the lawyer stays responsible for every deadline and filing.</p>
+      </div>
       <p>© 2026 Pangur Labs LLC</p>
-    </footer>
-  </div>
+    </div>
+  </footer>
   <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d4000b51ee3245e2a72ac63c84a74cbe"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

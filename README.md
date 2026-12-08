@@ -9,7 +9,7 @@ Plain static HTML and CSS: no framework, no build step, no JavaScript.
 
 | File           | Purpose                                                   |
 | -------------- | --------------------------------------------------------- |
-| `index.html`   | Landing page                                              |
+| `index.html`   | Landing page: the same page as `matterseal/index.html`, written from it by `python3 scripts/sync-home.py` (edit the MatterSeal page, then run the script) |
 | `support.html` | Support contact and FAQ                                   |
 | `privacy.html` | Privacy policy (MatterSeal; linked from every page)      |
 | `privacy-apple.html` | Privacy policy for the App Store apps (DockStick), unlinked |
