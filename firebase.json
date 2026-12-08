@@ -1,0 +1,19 @@
+{
+  "hosting": {
+    "site": "ms-shared-website-pl",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      ".git/**",
+      ".github/**",
+      ".nojekyll",
+      "CNAME",
+      "README.md",
+      "scripts/**",
+      "**/node_modules/**"
+    ],
+    "cleanUrls": false,
+    "trailingSlash": false
+  }
+}

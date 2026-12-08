@@ -1,0 +1,50 @@
+# Publishes this site to Firebase Hosting (project ms-shared-website, site ms-shared-website-pl).
+# Defined in PangurLabs/matterseal infra/platform/website.tf: Google trusts only this file, by repository
+# number, and no key file exists. A pull request gets an unlisted preview link that expires; the live site changes
+# only when this workflow is run by hand ("Run workflow") on main, in the "live" environment.
+# GitHub Pages keeps serving until the DNS records move; this does not touch it.
+name: publish
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  PROVIDER: projects/902148155816/locations/global/workloadIdentityPools/github/providers/website-publish
+  ACCOUNT: ms-website-publisher@ms-shared-website.iam.gserviceaccount.com
+  PROJECT: ms-shared-website
+  FIREBASE_TOOLS: firebase-tools@14
+
+jobs:
+  preview:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ env.PROVIDER }}
+          service_account: ${{ env.ACCOUNT }}
+      - name: Deploy preview channel
+        run: |
+          npx --yes "$FIREBASE_TOOLS" hosting:channel:deploy "pr-${{ github.event.number }}" \
+            --project "$PROJECT" --expires 7d --json | tee preview.json
+          url=$(python3 -c 'import json;d=json.load(open("preview.json"));print(list(d["result"].values())[0]["url"])')
+          echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"
+
+  live:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: live
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ env.PROVIDER }}
+          service_account: ${{ env.ACCOUNT }}
+      - name: Deploy live
+        run: npx --yes "$FIREBASE_TOOLS" deploy --only hosting --project "$PROJECT"
