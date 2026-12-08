@@ -8,6 +8,12 @@ name: publish
 on:
   pull_request:
   workflow_dispatch:
+    inputs:
+      task:
+        description: publish the site, or ask Firebase for the DNS records of pangurlabs.com and www
+        type: choice
+        options: [publish, dns-records]
+        default: publish
 
 permissions:
   contents: read
@@ -38,7 +44,7 @@ jobs:
           scripts/verify-hosting.sh "$url" | tee -a "$GITHUB_STEP_SUMMARY"
 
   live:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.task == 'publish'
     runs-on: ubuntu-latest
     environment: live
     steps:
@@ -51,3 +57,25 @@ jobs:
         run: npx --yes "$FIREBASE_TOOLS" deploy --only hosting --project "$PROJECT"
       - name: Check the live site serves the same files
         run: scripts/verify-hosting.sh https://ms-shared-website-pl.web.app
+
+  dns-records:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.task == 'dns-records'
+    runs-on: ubuntu-latest
+    environment: live
+    steps:
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ env.PROVIDER }}
+          service_account: ${{ env.ACCOUNT }}
+          token_format: access_token
+        id: auth
+      - name: Add the domains to the site (no DNS changes) and print what GoDaddy needs
+        run: |
+          api=https://firebasehosting.googleapis.com/v1beta1/projects/$PROJECT/sites/ms-shared-website-pl/customDomains
+          for d in pangurlabs.com www.pangurlabs.com; do
+            extra=""; [ "$d" = www.pangurlabs.com ] && extra='"redirectTarget":"pangurlabs.com",'
+            curl -sS -X POST "$api?customDomainId=$d" -H "Authorization: Bearer ${{ steps.auth.outputs.access_token }}" \
+              -H "x-goog-user-project: $PROJECT" -H 'Content-Type: application/json' -d "{$extra\"hostState\":\"HOST_UNHOSTED\"}" || true
+            echo; sleep 5
+            echo "== $d"; curl -sS "$api/$d" -H "Authorization: Bearer ${{ steps.auth.outputs.access_token }}" -H "x-goog-user-project: $PROJECT" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
