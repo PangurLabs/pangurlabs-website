@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pangur Labs · Makers of MatterSeal</title>
-  <meta name="description" content="Pangur Labs LLC builds MatterSeal, software that turns a small law firm's Google Workspace mail, calendar and files into organized matters with confirmed court deadlines. Runs on Google Cloud. Sold as a monthly subscription.">
+  <meta name="description" content="Pangur Labs LLC builds MatterSeal, matter management for law firms on Google Workspace: mail, calendar and files organized into matters, with court deadlines a person confirms. Runs on Google Cloud, one project per firm.">
   <link rel="stylesheet" href="style.css?v=2026-12-08">
 </head>
 <body>
   <div class="wrap wide">
     <main>
       <h1>Pangur Labs</h1>
-      <p class="tagline">We build MatterSeal: case management for small law firms that run on Google Workspace.</p>
+      <p class="tagline">We build MatterSeal: matter management for law firms that run on Google Workspace.</p>
 
-      <p>Pangur Labs LLC is a software company in Seattle, Washington. Our product, MatterSeal, takes the email, calendar and documents a small law firm already keeps in Google Workspace and organizes them into matters (a law firm's word for a case or client project). It reads court notices, works out the deadlines that follow from court rules, and has a person at the firm confirm each one. MatterSeal is sold as a monthly subscription and runs on Google Cloud.</p>
+      <p>Pangur Labs LLC is a software company in Seattle, Washington. Our product, MatterSeal, turns the email, calendar and documents a law firm already keeps in Google Workspace into organized matters (a law firm's word for a case or client project). It reads court notices, works out the deadlines that follow from court rules for the courts it covers, and asks a person at the firm to confirm each one. Every firm's records are kept in a Google Cloud project that belongs to that firm alone.</p>
 
       <p><a class="button" href="matterseal/index.html">See how MatterSeal works</a></p>
 
@@ -35,54 +35,57 @@
       </div>
       </div>
 
-      <h2>The problem</h2>
-      <p>Many solo lawyers and small firms run their practice in Google Workspace. A case's emails, hearings, filings and deadlines are scattered across its mail, calendar and files, and a missed court deadline can cost a client their case. Practice management software exists, but it usually means moving everything into a separate system, and many small firms don't use any.</p>
+      <h2>The problem it solves</h2>
+      <p>A matter is rarely in one place. Its emails are in the mailbox, its hearings in the calendar, its filings in Drive, and its deadlines on someone's own list. A missed court deadline can cost a client their case. The usual answer is a separate practice management system that the firm has to move into and keep up to date. MatterSeal works inside the Google Workspace the firm already uses, so each matter's record comes together as the work happens, and a person decides anything MatterSeal can't place.</p>
 
-      <h2>What MatterSeal does</h2>
+      <h2>Built for law firms</h2>
+      <p>MatterSeal is for law firms whose email, calendar and files are in Google Workspace. Each firm has its own Google Cloud project, its own keys and its own admins. Several admins, a second-person check on deadlines, an escalation list for court deadlines nobody has acknowledged, shared mailboxes and an audit log are there for firms where the work is shared.</p>
+
+      <h2>What it does</h2>
+      <h3>Court deadlines, confirmed by a person</h3>
       <ul>
-        <li>Files each incoming email to the right matter, and adds a Gmail label so Gmail shows the same filing.</li>
-        <li>Reads court notices and proposes the deadlines that follow from court rules, for state and federal courts in Washington, Oregon and California so far. Each deadline stays proposed until a person confirms it.</li>
-        <li>Shows each matter's email, calendar events, Google Drive documents, contacts and deadlines on one page, and lets a shared mailbox be handled as a team: who has a conversation, who is replying, and a warning before two people answer the same message.</li>
-        <li>Uses AI, with the firm's permission for each matter, to summarize court filings and draft replies for a lawyer to edit and approve. AI never sends email.</li>
-        <li>Shows what AI will cost before a document goes to it, lets the firm set a monthly AI budget, and shows what AI has cost by day and month.</li>
-        <li>Lists the citations in a filing for a lawyer to open and mark as checked. The citations are found by MatterSeal itself, not by AI.</li>
-        <li>Protects against ransomware: encrypted, locked backups that can't be changed or deleted until they age out, an alarm when many documents change at once, and optional protected copies of every matter document.</li>
-        <li>Runs conflict checks, and gives each person at the firm a work queue and a Today list.</li>
-        <li>Keeps an audit log of who did what, and tells the firm when someone outside a matter can open its documents.</li>
+        <li>Reads court notices and matches each one to its matter.</li>
+        <li>Proposes the deadlines that follow from the court rules, for state and federal courts in Washington, Oregon and California so far (<a href="matterseal/index.html">see the courts covered</a>). Each stays proposed until a person confirms it, and a court deadline nobody acknowledges goes to the next person on the firm's list.</li>
+      </ul>
+      <h3>Every matter in order</h3>
+      <ul>
+        <li>Shows each matter's email, calendar events, Google Drive documents, contacts, parties and deadlines on one page.</li>
+        <li>Sorts incoming mail by matter and labels it in Gmail, so the filing shows there too; what it can't place goes to a person's queue.</li>
+        <li>Lets a shared mailbox be handled as a team: who has each conversation, who is replying, and a warning before two people answer the same message.</li>
+        <li>In the desktop app, brings in existing files. Each is checked for viruses and matched to its matter, and nothing is filed until a person presses File.</li>
+      </ul>
+      <h3>AI and daily work, under the firm's control</h3>
+      <ul>
+        <li>For each matter, AI is on, asks first or off. It summarizes court filings and drafts replies for a lawyer to edit and approve; it never sends email. When you ask AI about a document you see the cost first, and the firm sets a monthly AI budget.</li>
+        <li>Citations in a filing are found by MatterSeal itself, not by AI, and listed for a lawyer to open and mark as checked.</li>
+        <li>Conflict checks that show what they found and why, and a lawyer decides. A work queue and a Today list for each person, and time and billing.</li>
+      </ul>
+      <h3>Safeguards for the firm's records</h3>
+      <ul>
+        <li>Encrypted backups every 15 minutes that can be locked against change or deletion, an alarm when many documents change at once, and optional protected copies of every matter document.</li>
+        <li>An audit log of who did what, and a warning when someone outside a matter can open its documents.</li>
       </ul>
 
-      <h2>Who it's for</h2>
-      <p>Sole practitioners and small law firms whose email is on Google Workspace.</p>
-
-      <h2>How it's built</h2>
+      <h2>How it's built: one project per firm</h2>
       <p>MatterSeal is built on Google Cloud. Each customer firm gets its own Google Cloud project, so one firm's records are kept apart from every other firm's.</p>
       <ul>
         <li>A server written in Go runs on Cloud Run in the firm's project, and keeps matter records in Firestore.</li>
         <li>It connects to the firm's Google Workspace (Gmail, Google Calendar and Google Drive) through Google's APIs, and learns of new mail through Pub/Sub. Scheduled work runs on Cloud Tasks and Cloud Scheduler.</li>
-        <li>Backups are encrypted and written to Cloud Storage in the firm's project. Each backup key is protected by Cloud Key Management Service and by a recovery kit the firm keeps.</li>
-        <li>Secrets such as the firm's AI keys are kept in Secret Manager.</li>
-        <li>For AI, MatterSeal provides Claude, from Anthropic, and bills the firm for what it uses. A firm can instead use its own AI, Claude or Gemini through Vertex AI in its own Google Cloud project.</li>
+        <li>Backups are encrypted and written to Cloud Storage in the firm's project. Each backup key is protected by Cloud Key Management Service and by a recovery kit the firm keeps. Secrets are kept in Secret Manager.</li>
+        <li>For AI, MatterSeal provides Claude from Anthropic and bills the firm for what it uses, or the firm can use its own Claude or Gemini through Vertex AI in its own project.</li>
         <li>People use MatterSeal in a desktop app (built with Tauri) or in a web browser. AI assistants such as Claude can also connect to a firm's MatterSeal, with the firm's permission.</li>
       </ul>
 
-      <h2>Business model</h2>
-      <p>Firms pay a monthly subscription, in three plans:</p>
-      <ul>
-        <li>Solo: for one lawyer. Pangur Labs runs MatterSeal, and Google Cloud costs are included.</li>
-        <li>Firm: a charge per firm plus a charge per user. Pangur Labs runs MatterSeal, and Google Cloud costs are included.</li>
-        <li>Self-hosted: a charge per user, for firms that run MatterSeal in a Google Cloud project they own and pay Google directly.</li>
-      </ul>
-      <p>On every plan, each firm pays its AI service directly.</p>
+      <h2>How firms pay</h2>
+      <p>A monthly subscription. Pangur Labs runs MatterSeal in a Google Cloud project set up for the firm, with Google Cloud costs included, or the firm runs it in a project it owns and pays Google directly. AI use is billed separately, and each firm pays for the AI service it uses.</p>
 
-      <h2>Where we are</h2>
-      <p>Pangur Labs was founded in September 2026. MatterSeal works today on Mac and in a web browser, and is in testing before launch. To see a demo or hear when it launches, email <a href="mailto:hello@pangurlabs.com?subject=MatterSeal">hello@pangurlabs.com</a>.</p>
-
-      <h2>Company</h2>
-      <p>Pangur Labs LLC is a Washington limited liability company. We aren't a law firm, and we don't give legal advice. MatterSeal helps a lawyer keep track of work; the lawyer stays responsible for every deadline and filing.</p>
+      <h2>About Pangur Labs</h2>
+      <p>Pangur Labs LLC is a Washington limited liability company in Seattle. We build MatterSeal for law firms that run on Google Workspace, and we design it so a firm's information stays in the firm's own Google Cloud project, with keys held for that firm alone.</p>
+      <p>We aren't a law firm and we don't give legal advice. MatterSeal helps a lawyer keep track of work; the lawyer stays responsible for every deadline and filing.</p>
       <p>The name comes from "Pangur Bán," a ninth-century Irish poem about a scholar and his cat, each absorbed in their own work.</p>
 
       <h2>Contact</h2>
-      <p><a href="mailto:hello@pangurlabs.com">hello@pangurlabs.com</a><br><a href="tel:+12068800519">(206) 880-0519</a><br>Pangur Labs LLC, Seattle, Washington, United States</p>
+      <p>To see a demo, or for any question, email <a href="mailto:hello@pangurlabs.com?subject=MatterSeal">hello@pangurlabs.com</a>.<br><a href="tel:+12068800519">(206) 880-0519</a><br>Pangur Labs LLC, Seattle, Washington, United States</p>
     </main>
 
     <footer>
