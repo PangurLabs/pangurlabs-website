@@ -1,19 +1,19 @@
 /* The MatterSeal product page (matterseal/index.html) only. The legal pages keep ../style.css.
-   Colours follow the app: its deep green, white paper, and tinted bands that run edge to edge. No grey fills. */
+   Colours follow the app: its muted blue, white paper, and tinted bands that run edge to edge. No grey fills. */
 
 :root {
   --bg: #ffffff;
-  --text: #1f2421;
-  --muted: #5b6660;
-  --accent: #1d5a4d;
+  --text: #1a2230;
+  --muted: #546072;
+  --accent: #2c5b8a;
   --accent-text: #ffffff;
-  --band: #eef5f2;
-  --band-strong: #1d5a4d;
+  --band: #eef3f8;
+  --band-strong: #2c5b8a;
   --band-strong-text: #ffffff;
-  --band-strong-muted: #cfe3dc;
-  --line: #dce6e1;
+  --band-strong-muted: #d6e3f1;
+  --line: #d8e1eb;
   --card: #ffffff;
-  --shadow: 0 10px 30px rgba(18, 48, 40, 0.12);
+  --shadow: 0 10px 30px rgba(24, 44, 72, 0.12);
   --serif: "Iowan Old Style", "Source Serif 4", "Source Serif Pro", Charter, Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
   color-scheme: light dark;
@@ -21,17 +21,17 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121815;
-    --text: #ecf0ea;
-    --muted: #a8b5ae;
-    --accent: #86cdb1;
-    --accent-text: #0e1512;
-    --band: #17221d;
-    --band-strong: #0f2d24;
-    --band-strong-text: #ecf0ea;
-    --band-strong-muted: #a8c4b8;
-    --line: #2c3832;
-    --card: #18201c;
+    --bg: #10161e;
+    --text: #e8edf3;
+    --muted: #a5b1c0;
+    --accent: #8db5e0;
+    --accent-text: #0c1219;
+    --band: #161f2b;
+    --band-strong: #17314f;
+    --band-strong-text: #e8edf3;
+    --band-strong-muted: #b4c9e0;
+    --line: #29364a;
+    --card: #18212e;
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   }
 }
