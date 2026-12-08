@@ -35,6 +35,7 @@ jobs:
             --project "$PROJECT" --expires 7d --json | tee preview.json
           url=$(python3 -c 'import json;d=json.load(open("preview.json"));print(list(d["result"].values())[0]["url"])')
           echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"
+          scripts/verify-hosting.sh "$url" | tee -a "$GITHUB_STEP_SUMMARY"
 
   live:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
@@ -48,3 +49,5 @@ jobs:
           service_account: ${{ env.ACCOUNT }}
       - name: Deploy live
         run: npx --yes "$FIREBASE_TOOLS" deploy --only hosting --project "$PROJECT"
+      - name: Check the live site serves the same files
+        run: scripts/verify-hosting.sh https://ms-shared-website-pl.web.app
