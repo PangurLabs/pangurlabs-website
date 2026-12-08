@@ -72,13 +72,12 @@
       </ul>
 
       <h2>How it's built: one project per firm</h2>
-      <p>MatterSeal is built on Google Cloud. Each customer firm gets its own Google Cloud project, so one firm's records are kept apart from every other firm's.</p>
+      <p>MatterSeal runs on Google Cloud. Each firm gets its own dedicated Google Cloud project, so one firm's records are kept apart from every other firm's. The <a href="matterseal/index.html#security">MatterSeal page</a> has the technical detail.</p>
       <ul>
-        <li>A server written in Go runs on Cloud Run in the firm's project, and keeps matter records in Firestore.</li>
-        <li>It connects to the firm's Google Workspace (Gmail, Google Calendar and Google Drive) through Google's APIs, and learns of new mail through Pub/Sub. Scheduled work runs on Cloud Tasks and Cloud Scheduler.</li>
-        <li>Backups are encrypted and written to Cloud Storage in the firm's project. Each backup key is protected by Cloud Key Management Service and by a recovery kit the firm keeps. Secrets are kept in Secret Manager.</li>
-        <li>For AI, MatterSeal provides Claude from Anthropic and bills the firm for what it uses, or the firm can use its own Claude or Gemini through Vertex AI in its own project.</li>
-        <li>People use MatterSeal in a desktop app (built with Tauri) or in a web browser. AI assistants such as Claude can also connect to a firm's MatterSeal, with the firm's permission.</li>
+        <li>It connects to your firm's Google Workspace mail, calendar and Drive, so new messages and changes show up in MatterSeal as they happen.</li>
+        <li>Backups are encrypted and kept in your firm's own project, protected by encryption keys and a recovery kit your firm keeps. Access credentials are kept in Google Cloud's secure vault.</li>
+        <li>AI is provided through MatterSeal, which bills the firm for what it uses, or your firm can use its own Claude or Gemini in its own Google Cloud project.</li>
+        <li>People use MatterSeal in a desktop app or a web browser. AI assistants such as Claude can also connect, with the firm's permission.</li>
       </ul>
 
       <h2>How firms pay</h2>
