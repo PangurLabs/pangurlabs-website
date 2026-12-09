@@ -3,7 +3,7 @@
 Source for the Pangur Labs LLC website, served by GitHub Pages at
 [pangurlabs.com](https://pangurlabs.com).
 
-Plain static HTML and CSS: no framework, no build step, no JavaScript.
+Plain static HTML and CSS: no framework, no build step. The only script is the demo form's (`matterseal/demo.html`).
 
 ## Files
 
@@ -18,6 +18,7 @@ Plain static HTML and CSS: no framework, no build step, no JavaScript.
 | `matterseal/terms.html` | Hosted MatterSeal terms of service |
 | `matterseal/data-processing.html` | Hosted MatterSeal data processing agreement |
 | `matterseal/subprocessors.html` | Hosted MatterSeal subprocessor list |
+| `matterseal/demo.html` | The "Ask for a demo" form. Its script gets a token and a small proof of work from the demo request service (Cloud Run in `ms-shared-website`, `engine-go/cmd/demo-request` in PangurLabs/matterseal) through the rewrites in `firebase.json`, then posts the request there; the owner reads it in the admin console's Demo requests tab. The one place this site runs script of its own |
 | `matterseal/setup.html` | Points firms that run their own server to the setup steps, which sit behind sign-in on the customer portal (account.matterseal.com/setup), never on this public site |
 | `style.css`    | Shared stylesheet, with automatic dark mode               |
 | `.nojekyll`    | Tells GitHub Pages to serve files as-is, without Jekyll   |

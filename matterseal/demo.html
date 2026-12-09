@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask for a demo · MatterSeal</title>
+  <meta name="description" content="Ask Pangur Labs for a walk-through of MatterSeal, matter management for law firms on Google Workspace.">
+  <meta name="theme-color" content="#2c5b8a" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10161e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="img/seal-64.png" type="image/png">
+  <link rel="stylesheet" href="site.css?v=2026-12-09">
+</head>
+<body>
+  <header class="topbar">
+    <div class="inner">
+      <a class="brand" href="./"><img src="img/seal-64.png" alt="" width="34" height="34">MatterSeal</a>
+      <nav aria-label="Page">
+        <a href="./">Back to MatterSeal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="band">
+      <div class="inner narrow">
+        <p class="eyebrow">Demo</p>
+        <h1>Ask for a demo</h1>
+        <p class="lead">Tell us who you are and we'll write back to set up a walk-through with sample data. We use what you send only to answer you.</p>
+
+        <form id="demo-form" class="demo-form" method="post" action="/matterseal/demo-request" novalidate>
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+
+          <label for="email">Work email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+
+          <label for="firm">Firm</label>
+          <input id="firm" name="firm" type="text" autocomplete="organization" maxlength="150" required>
+
+          <label for="message">Anything we should know <span class="fine">(optional)</span></label>
+          <textarea id="message" name="message" rows="5" maxlength="2000"></textarea>
+
+          <!-- Leave this empty: it is there to catch programs that fill in every field. -->
+          <div class="demo-trap" aria-hidden="true">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <p id="demo-status" class="demo-status" role="status" aria-live="polite"></p>
+          <p><button id="demo-send" class="button" type="submit">Send request</button></p>
+          <noscript><p class="fine">This form needs JavaScript to check that you are a person. Without it, email <a href="mailto:hello@pangurlabs.com?subject=MatterSeal%20demo">hello@pangurlabs.com</a> instead.</p></noscript>
+        </form>
+
+        <div id="demo-done" class="demo-done" hidden>
+          <h2 tabindex="-1">Thank you</h2>
+          <p class="lead">We have your request and will write to the address you gave.</p>
+          <p><a class="button" href="./">Back to MatterSeal</a></p>
+        </div>
+
+        <p class="fine">Prefer email? Write to <a href="mailto:hello@pangurlabs.com?subject=MatterSeal%20demo">hello@pangurlabs.com</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <div>
+        <nav aria-label="Policies">
+          <a href="privacy.html">Privacy policy</a>
+          <a href="terms.html">Terms of service</a>
+          <a href="data-processing.html">Data processing agreement</a>
+          <a href="subprocessors.html">Subprocessors</a>
+          <a href="../support.html">Support</a>
+        </nav>
+        <p>MatterSeal is made by <a href="../index.html">Pangur Labs LLC</a>. Pangur Labs isn't a law firm and doesn't give legal advice. MatterSeal helps a lawyer keep track of work; the lawyer stays responsible for every deadline and filing.</p>
+      </div>
+      <p>© 2026 Pangur Labs LLC</p>
+    </div>
+  </footer>
+
+  <script>
+  // The service gives a signed token and asks for a small piece of work (find a number that makes a SHA-256 of the
+  // token start with `bits` zero bits), which keeps programs from sending thousands of requests. No third party.
+  (function () {
+    var form = document.getElementById('demo-form');
+    var statusEl = document.getElementById('demo-status');
+    var send = document.getElementById('demo-send');
+    var challenge = null, loadedAt = Date.now();
+    var fallback = 'Something went wrong. Please email hello@pangurlabs.com instead.';
+
+    function say(text) { statusEl.textContent = text; }
+
+    function getChallenge() {
+      return fetch('/matterseal/demo-challenge', { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('challenge');
+        return r.json();
+      }).then(function (c) { challenge = c; loadedAt = Date.now(); });
+    }
+
+    function leadingZeroBits(bytes) {
+      var n = 0;
+      for (var i = 0; i < bytes.length; i++) {
+        if (bytes[i] === 0) { n += 8; continue; }
+        for (var m = 0x80; m && !(bytes[i] & m); m >>= 1) n++;
+        break;
+      }
+      return n;
+    }
+
+    function solve(token, bits) {
+      var enc = new TextEncoder(), i = 0;
+      return new Promise(function (resolve, reject) {
+        (function step() {
+          var batch = [];
+          for (var k = 0; k < 500; k++, i++) {
+            batch.push(crypto.subtle.digest('SHA-256', enc.encode(token + ':' + i)).then((function (n) {
+              return function (d) { return leadingZeroBits(new Uint8Array(d)) >= bits ? n : -1; };
+            })(i)));
+          }
+          Promise.all(batch).then(function (r) {
+            for (var j = 0; j < r.length; j++) if (r[j] >= 0) return resolve(String(r[j]));
+            if (i > 20000000) return reject(new Error('work'));
+            step();
+          }, reject);
+        })();
+      });
+    }
+
+    function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+    function field(name) { return form.elements[name].value; }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!field('name').trim() || !field('firm').trim() || !form.elements.email.checkValidity() || !field('email').trim()) {
+        say('Please fill in your name, work email and firm.');
+        return;
+      }
+      if (!window.crypto || !crypto.subtle) { say(fallback); return; }
+      send.disabled = true;
+      say('Sending…');
+      var ready = challenge ? Promise.resolve() : getChallenge();
+      ready.then(function () {
+        var token = challenge.token;
+        return solve(token, challenge.bits).then(function (nonce) {
+          // The service refuses a token under 3 seconds old.
+          return wait(Math.max(0, 3300 - (Date.now() - loadedAt))).then(function () {
+            return fetch('/matterseal/demo-request', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name: field('name'), email: field('email'), firm: field('firm'), message: field('message'),
+                website: field('website'), token: token, nonce: nonce })
+            });
+          });
+        });
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (body) { return { ok: r.ok, body: body }; });
+      }).then(function (res) {
+        if (res.ok) {
+          form.hidden = true;
+          document.getElementById('demo-done').hidden = false;
+          document.getElementById('demo-done').querySelector('h2').focus();
+          return;
+        }
+        challenge = null;
+        getChallenge().catch(function () {});
+        say(res.body.error || fallback);
+        send.disabled = false;
+      }).catch(function () {
+        challenge = null;
+        say(fallback);
+        send.disabled = false;
+      });
+    });
+
+    getChallenge().catch(function () { /* tried again when the form is sent */ });
+  })();
+  </script>
+</body>
+</html>

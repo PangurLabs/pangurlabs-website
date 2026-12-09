@@ -164,3 +164,21 @@ footer nav a { margin-right: 1.25rem; }
   .cards, .split, .promises { grid-template-columns: 1fr; }
   .lead { font-size: 1.1rem; }
 }
+
+/* Demo request form (matterseal/demo.html) */
+.demo-form { max-width: 34rem; margin: 0 0 1.5rem; }
+.demo-form label { display: block; font-weight: 600; margin: 1rem 0 0.3rem; }
+.demo-form input, .demo-form textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+.demo-form input:focus-visible, .demo-form textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.demo-form .button { cursor: pointer; font: inherit; font-weight: 600; }
+.demo-form .button:disabled { opacity: 0.6; cursor: default; }
+.demo-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.demo-status { min-height: 1.6em; margin: 1rem 0 0.5rem; color: var(--text); font-weight: 600; }
