@@ -93,7 +93,7 @@ h3 { font-size: 1.25rem; margin: 0 0 0.4rem; }
 .fine { color: var(--muted); font-size: 0.925rem; }
 
 /* Hero */
-.hero { padding: 4rem 0 0; }
+.hero { padding: 4rem 0 3.5rem; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 1.25rem; }
 .hero .shot { margin-top: 2.75rem; }
 .shot img {
@@ -104,11 +104,11 @@ h3 { font-size: 1.25rem; margin: 0 0 0.4rem; }
 }
 
 /* Promise strip */
-.promises { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
-.promises li { border-left: 3px solid var(--band-strong-muted); padding-left: 0.9rem; }
-.promises b { display: block; font-family: var(--serif); font-size: 1.1rem; }
-.promises span { color: var(--band-strong-muted); font-size: 0.95rem; }
-.band-strong section, section.band-strong { padding: 2.5rem 0; }
+.promises { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; }
+.promises li { border-left: 3px solid var(--band-strong-muted); padding: 0.25rem 0 0.25rem 1.1rem; }
+.promises b { display: block; font-family: var(--serif); font-size: 1.1rem; line-height: 1.35; margin-bottom: 0.6rem; }
+.promises span { display: block; color: var(--band-strong-muted); font-size: 0.95rem; line-height: 1.6; }
+.band-strong section, section.band-strong { padding: 3.5rem 0; }
 
 /* Feature cards: the tinted band is the card's lid and meets its edges */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2rem; }
