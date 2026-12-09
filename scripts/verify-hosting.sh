@@ -13,4 +13,11 @@ done < <(find . -type f \( -name '*.html' -o -name '*.css' -o -name '*.png' -o -
 code=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$base/matterseal")
 echo "$code  /matterseal"
 case "$code" in 301*"/matterseal/"|308*"/matterseal/") ;; *) echo "NO REDIRECT /matterseal"; bad=1;; esac
+# The demo form's service answers through the rewrite (set by publish.yml's live job only: a preview built before the
+# service is deployed would fail it).
+if [ "${DEMO_CHECK:-}" = 1 ]; then
+  body=$(curl -fsS --retry 3 "$base/matterseal/demo-challenge" || true)
+  echo "$body" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d.get("token") and d.get("bits")==16' \
+    && echo "ok      /matterseal/demo-challenge" || { echo "NO ANSWER /matterseal/demo-challenge: $body"; bad=1; }
+fi
 exit $bad

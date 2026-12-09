@@ -14,6 +14,22 @@
       "**/node_modules/**"
     ],
     "cleanUrls": false,
-    "trailingSlash": true
+    "trailingSlash": true,
+    "rewrites": [
+      {
+        "source": "/matterseal/demo-challenge",
+        "run": {
+          "serviceId": "demo-request",
+          "region": "us-west1"
+        }
+      },
+      {
+        "source": "/matterseal/demo-request",
+        "run": {
+          "serviceId": "demo-request",
+          "region": "us-west1"
+        }
+      }
+    ]
   }
 }

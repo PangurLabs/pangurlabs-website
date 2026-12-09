@@ -56,7 +56,7 @@ jobs:
       - name: Deploy live
         run: npx --yes "$FIREBASE_TOOLS" deploy --only hosting --project "$PROJECT"
       - name: Check the live site serves the same files
-        run: scripts/verify-hosting.sh https://ms-shared-website-pl.web.app
+        run: DEMO_CHECK=1 scripts/verify-hosting.sh https://ms-shared-website-pl.web.app
 
   dns-records:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.task == 'dns-records'
