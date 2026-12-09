@@ -12,7 +12,7 @@ on:
       task:
         description: publish the site, or ask Firebase for the DNS records of pangurlabs.com and www
         type: choice
-        options: [publish, dns-records]
+        options: [publish, dns-records, verify-domain]
         default: publish
 
 permissions:
@@ -79,3 +79,14 @@ jobs:
             echo; sleep 5
             echo "== $d"; curl -sS "$api/$d" -H "Authorization: Bearer ${{ steps.auth.outputs.access_token }}" -H "x-goog-user-project: $PROJECT" | tee -a "$GITHUB_STEP_SUMMARY"
           done
+
+  verify-domain:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.task == 'verify-domain'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check pangurlabs.com and www serve the same files as this checkout, over https
+        run: |
+          scripts/verify-hosting.sh https://pangurlabs.com
+          scripts/verify-hosting.sh https://www.pangurlabs.com
+          curl -sSI https://pangurlabs.com/matterseal/privacy.html | head -1
