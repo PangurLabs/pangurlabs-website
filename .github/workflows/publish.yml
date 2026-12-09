@@ -12,7 +12,7 @@ on:
       task:
         description: publish the site, or ask Firebase for the DNS records of pangurlabs.com and www
         type: choice
-        options: [publish, dns-records, verify-domain]
+        options: [publish, dns-records, verify-domain, recreate-www]
         default: publish
 
 permissions:
@@ -90,3 +90,23 @@ jobs:
           scripts/verify-hosting.sh https://pangurlabs.com
           scripts/verify-hosting.sh https://www.pangurlabs.com
           curl -sSI https://pangurlabs.com/matterseal/privacy.html | head -1
+
+  recreate-www:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.task == 'recreate-www'
+    runs-on: ubuntu-latest
+    environment: live
+    steps:
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ env.PROVIDER }}
+          service_account: ${{ env.ACCOUNT }}
+          token_format: access_token
+        id: auth
+      - name: Delete and re-add www so Google re-checks its certificate against today's DNS
+        run: |
+          api=https://firebasehosting.googleapis.com/v1beta1/projects/$PROJECT/sites/ms-shared-website-pl/customDomains
+          h=(-H "Authorization: Bearer ${{ steps.auth.outputs.access_token }}" -H "x-goog-user-project: $PROJECT")
+          curl -sS -X DELETE "$api/www.pangurlabs.com" "${h[@]}"; echo; sleep 10
+          curl -sS -X POST "$api?customDomainId=www.pangurlabs.com" "${h[@]}" -H 'Content-Type: application/json' \
+            -d '{"redirectTarget":"pangurlabs.com"}'; echo; sleep 20
+          curl -sS "$api/www.pangurlabs.com" "${h[@]}" | grep -E '"(hostState|ownershipState|state|message|redirectTarget)"'
