@@ -1,0 +1,36 @@
+name: demo-smoke
+# One-shot check (not to be merged): sends one test demo request to the live site, as the form does.
+on:
+  pull_request:
+    paths: [".github/workflows/demo-smoke.yml"]
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import hashlib, json, time, urllib.request
+          base = "https://pangurlabs.com/matterseal"
+          c = json.load(urllib.request.urlopen(base + "/demo-challenge", timeout=30))
+          t0 = time.time()
+          tok, bits = c["token"], c["bits"]
+          n = 0
+          while True:
+              d = hashlib.sha256(f"{tok}:{n}".encode()).digest()
+              v = int.from_bytes(d, "big")
+              if v >> (256 - bits) == 0:
+                  break
+              n += 1
+          time.sleep(max(0, 3.5 - (time.time() - t0)))
+          body = json.dumps({"name": "Smoke test (automated)", "email": "smoke-test@example.com", "firm": "Pangur Labs test",
+                             "message": "Automated end-to-end test of the demo form. Close this.", "website": "",
+                             "token": tok, "nonce": str(n), "kind": "demo"}).encode()
+          r = urllib.request.Request(base + "/demo-request", data=body, headers={"Content-Type": "application/json"})
+          try:
+              resp = urllib.request.urlopen(r, timeout=30)
+              print(resp.status, resp.read().decode()[:200])
+          except urllib.error.HTTPError as e:
+              print(e.code, e.read().decode()[:300]); raise
+          PY
