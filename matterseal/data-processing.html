@@ -15,7 +15,7 @@
 
     <main>
       <h1>MatterSeal data processing agreement</h1>
-      <p class="meta">Last updated December 5, 2026 · Draft pending legal review</p>
+      <p class="meta">Last updated December 9, 2026 · Draft pending legal review</p>
 
       <p>This agreement is part of the <a href="terms.html">MatterSeal hosted terms of service</a>. It applies whenever Pangur Labs hosts MatterSeal for your firm.</p>
       <p><strong>Between</strong> Pangur Labs LLC, a Washington limited liability company ("Pangur Labs", "we"), and the law firm or lawyer that subscribes to hosted MatterSeal ("Firm", "you").</p>
@@ -27,7 +27,7 @@
       <li><strong>In your Google account.</strong> Your mail stays in Gmail, events in Google Calendar and documents in Google Drive. MatterSeal reads and organizes them through the MatterSeal Google app you sign in with.</li>
       <li><strong>In a Google Cloud project we run for your firm alone.</strong> The engine, its matter records, its working copies and its backups are in a Google Cloud project we set up for your firm and no one else, in the United States, in the Google Cloud region your firm's owner picks at setup (Oregon, Iowa or Northern Virginia). Backup copies are also kept in a second United States region, where a standby can take over if the first fails. Settings &gt; System status in the app shows which regions your firm uses, and your firm's audit log records it and any change. We pay Google for it. No other firm's data is in it.</li>
       </ul>
-      <p>We won't move Firm Data outside the United States without your written consent.</p>
+      <p>We and our subprocessors store and process Firm Data only in the United States. The only exceptions are features your firm turns on whose setting says, before you turn it on, that data will be processed elsewhere (such as global AI processing), and photo ID checks, which our ID-check provider processes in the European Union with the person's agreement, as the <a href="subprocessors.html">subprocessor list</a> says; you can turn them off again. This doesn't limit where your people or portal guests use MatterSeal from, or services you connect under your own account.</p>
       <h2 id="3-what-we-do-with-firm-data">3. What we do with Firm Data</h2>
       <p>We process Firm Data only:</p>
       <ul>
@@ -35,27 +35,29 @@
       <li>as you instruct through MatterSeal's settings (for example, turning mail sorting or AI on or off); and</li>
       <li>as the law requires, after telling you if the law allows.</li>
       </ul>
+      <p>We don't keep, use or disclose personal information in Firm Data outside our direct business relationship with you, except as this agreement or the law allows. We'll tell you if we can no longer meet our obligations under the privacy laws that apply to us as your service provider, and you may then take reasonable steps to stop and fix any unauthorized use. Our use and transfer of data received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
       <p>We don't sell Firm Data, share it for advertising, use it to train AI models, or combine it with other firms' data. We may count things (seats, sorted emails, storage used) to bill you and run the service; those counts contain no content.</p>
       <h2 id="4-who-at-pangur-labs-can-reach-your-project">4. Who at Pangur Labs can reach your project</h2>
       <ul>
       <li><strong>Automated systems</strong> set up, update, back up and watch over your project. They work on Firm Data without a person reading it.</li>
-      <li><strong>Support access.</strong> To keep the service working, Pangur Labs can at any time <strong>view</strong> your engine's service logs, its running state, its scheduled and background work, and its monitoring, and can run one of your engine's own scheduled jobs early. This is always on for a hosted firm: your firm doesn't turn it on or off. It never opens your database, your documents or your mail.</li>
-      <li><strong>Firm Data itself</strong> (your matter records, documents and mail) is opened by a person at Pangur Labs only when your firm asks us to for a specific problem, to stop an active security threat to your firm or the service, or when the law requires it. We tell you each time, unless the law forbids it. When we need to look at your data to help you, we ask you by email or phone; we never request it through MatterSeal. If you agree, your account owner or an admin starts support access in the app (Settings &gt; Support access): it names one Pangur Labs person, the hours (1 to 72) and, if you like, a note. That person can then read, but not change, your firm's data through MatterSeal itself, never your Google Workspace mail, calendar or Drive, your backups or your firm's keys. It ends by itself when the time runs out, and you can end it sooner. Your owner, admins and security contact are emailed when it starts and ends, and each start, each page read and each end is written to your firm's audit log and listed under Support.</li>
+      <li><strong>Support access.</strong> To keep the service working, Pangur Labs can at any time <strong>view</strong> your engine's service logs, its running state, its scheduled and background work, and its monitoring, and can run one of your engine's own scheduled jobs early. This is always on for a hosted firm: your firm doesn't turn it on or off. It never opens your database, your documents or your mail. We design service logs not to record Firm Data; if any appears in them by mistake, we treat it as Firm Data under this agreement.</li>
+      <li><strong>Firm Data itself</strong> (your matter records, documents and mail) is opened by a person at Pangur Labs only when your firm asks us to for a specific problem, to stop an active security threat to your firm or the service, or when the law requires it. Access to stop a security threat or because the law requires it doesn't need support access to be started. We tell you each time, unless the law forbids it. When we need to look at your data to help you, we ask you by email or phone; we never request it through MatterSeal. If you agree, your account owner or an admin starts support access in the app (Settings &gt; Support access): it names one Pangur Labs person, the hours (1 to 72) and, if you like, a note. That person can then read, but not change, your firm's data through MatterSeal itself, never your Google Workspace mail, calendar or Drive, your backups or your firm's keys. It ends by itself when the time runs out, and you can end it sooner. Your owner, admins and security contact are emailed when it starts and ends, and each start, each page read and each end is written to your firm's audit log and listed under Support.</li>
       <li><strong>What we can technically do.</strong> We run the Google Cloud organization your project lives in, so our administrators could give themselves access to your project outside these steps, and our setup service owns your project so it can build and update it. We use that power only as this section allows. Google's Cloud Audit Logs record a change of permissions on your project, and reads of your data by anyone other than your engine's own service accounts. They don't record reads made by code running as those accounts. We'll show you those records for your project on request.</li>
       <li>Everyone at Pangur Labs who can reach the service is bound by confidentiality, signs in with two-step verification, and gets only the access their work needs.</li>
       </ul>
       <h2 id="5-subprocessors">5. Subprocessors</h2>
       <p>You authorize the subprocessors on our <a href="subprocessors.html">subprocessor list</a>. We hold each to written data-protection terms at least as protective as this agreement, and we're responsible for their work.</p>
-      <p>We'll email your account owner at least 30 days before adding or replacing a subprocessor. If you object on reasonable data-protection grounds, we'll talk it through. If we can't resolve it, you may end your subscription and we'll refund prepaid fees for the rest of the term. If we must add or replace one sooner, to protect your data or keep MatterSeal running, we'll tell you as soon as we can, and you can object in the same way.</p>
+      <p>We'll email your account owner at least 30 days before adding or replacing a subprocessor. If you object on reasonable data-protection grounds, we'll talk it through. If we can't resolve it, you may end your subscription and we'll refund prepaid fees for the rest of the term. If we must add or replace one sooner, to protect your data or keep MatterSeal running, we'll email your account owner as soon as we can, and within 5 business days, and you can object in the same way.</p>
+      <p>Pangur Labs' support desk uses Claude, through Anthropic's commercial API, to answer requests you send from the Help panel before a person takes over. It receives what you write and attach. Leave client information out where you can.</p>
       <p>Services you choose under your own account, such as your own AI (Claude or Gemini through Vertex AI in a Google Cloud project your firm owns) or your own Zoom app, aren't our subprocessors. Your agreement with them governs them. The hosted engine sends them data only when you turn those features on.</p>
       <h2 id="6-security">6. Security</h2>
       <p>We keep the safeguards in Annex B and keep them current. We may change them, but we won't make them less protective overall.</p>
       <h2 id="7-security-incidents">7. Security incidents</h2>
-      <p>If we confirm that Firm Data was accessed, disclosed, changed or lost without authorization, we'll tell your account owner without undue delay and within 72 hours of confirming it. We'll say what we know (what happened, which data, what we're doing) and keep you updated. We'll help you meet your own duties to notify clients, regulators or others. We won't notify your clients ourselves unless you ask or the law requires it.</p>
+      <p>If we discover, or have good reason to believe, that Firm Data was accessed, disclosed, changed or lost without authorization, we'll tell your account owner without undue delay, within 72 hours of discovering it, or sooner if the law requires. We'll say what we know (what happened, which data, what we're doing) and keep you updated. We'll help you meet your own duties to notify clients, regulators or others. We won't notify your clients ourselves unless you ask or the law requires it.</p>
       <h2 id="8-requests-from-others">8. Requests from others</h2>
-      <p>If anyone (a court, an agency, an opposing party) asks us for Firm Data, we'll send them to you and tell you promptly, unless the law forbids it. If we're compelled to answer, we'll give only what is legally required and ask for confidential treatment, including any privilege claim you ask us to raise. We'll publish a count of such requests once a year.</p>
+      <p>If anyone (a court, an agency, an opposing party) asks us for Firm Data, we'll send them to you and tell you promptly, unless the law forbids it. If we're compelled to answer, we'll give only what is legally required and ask for confidential treatment, including any privilege claim you ask us to raise. Before disclosing anything, we'll give you a reasonable chance to object or seek a protective order, unless the law forbids it. We'll tell you on request how many such requests we've received.</p>
       <h2 id="9-helping-you">9. Helping you</h2>
-      <p>We'll help you, at no extra cost, to:</p>
+      <p>We'll help you, at no extra cost for ordinary requests (for unusual custom work, we'll agree a reasonable fee with you first), to:</p>
       <ul>
       <li>answer your clients' or individuals' requests about their information (MatterSeal lets you find, export and delete it);</li>
       <li>answer reasonable questions about how MatterSeal handles data, so you can meet your duties of competence, confidentiality and supervision and tell clients what your rules require; and</li>
@@ -66,7 +68,7 @@
       <h2 id="11-when-the-subscription-ends">11. When the subscription ends</h2>
       <ul>
       <li><strong>Take it with you.</strong> For 30 days after your subscription ends, you can export everything (Settings &gt; Backups) or move the Google Cloud project into your firm's own Google Cloud organization, so the same engine keeps running under your own billing as self-hosted MatterSeal. Once it has moved, we remove every permission we held on it.</li>
-      <li><strong>Then we delete it.</strong> After those 30 days, or sooner if you ask in writing, we delete the project. In this order: we stop everything that runs in it, delete its secrets (including the Google sign-in it held), destroy its encryption keys, delete its database and ask Google to delete the project. A key we destroy can no longer be used at once, and Google erases it for good 120 days later. Without the keys, nothing left behind can be read: not by us, not by Google, and not by anyone who later gets the files. We then send your account owner a written confirmation listing what was destroyed, what remains and the date each remaining part goes.</li>
+      <li><strong>Then we delete it.</strong> After those 30 days, or sooner if you ask in writing, we stop everything that runs in the project, delete its secrets (including the Google sign-in it held), destroy its encryption keys and delete its database. We delete the emptied projects once the locked periods below end. A key we destroy can no longer be used at once, and Google erases it for good 120 days later. Without the keys, nothing left behind is designed to be readable: not by us, not by Google, and not by anyone who later gets the files. We then send your account owner a written confirmation listing what was destroyed, what remains and the date each remaining part goes.</li>
       <li><strong>What remains for a while, and why.</strong> Two things outlast the deletion, both unreadable without the destroyed keys or holding none of your firm's content, and neither is billed to you:
         <ul>
         <li>If your firm locked its backups, Google keeps them until they reach the end of the period you set (90 days by default). With their keys destroyed they can't be opened, except with the printed recovery kit your firm kept, if it kept one.</li>
@@ -98,19 +100,19 @@
       </tr>
       <tr class="even">
       <td><strong>How long</strong></td>
-      <td>The subscription, plus the 30 days in section 11, plus backup expiry</td>
+      <td>The subscription, plus the 30 days in section 11, plus backup expiry and the 400-day locked access records in section 11</td>
       </tr>
       <tr class="odd">
       <td><strong>Where</strong></td>
-      <td>United States</td>
+      <td>United States, except features your firm turns on that say otherwise</td>
       </tr>
       </tbody>
       </table>
       </div>
       <h2 id="annex-b-safeguards">Annex B: Safeguards</h2>
       <ul>
-      <li><strong>One project per firm.</strong> Each hosted firm has its own Google Cloud project, its own database, its own storage and its own keys. No firm's data is in another firm's project.</li>
-      <li><strong>Encryption.</strong> All connections use TLS. Google encrypts everything at rest. Keys and sign-in grants your firm adds are sealed with a key held in your project. Backups are encrypted and signed with keys in your project.</li>
+      <li><strong>One project per firm.</strong> Each hosted firm has its own Google Cloud project, its own database, its own storage and its own key project. No firm's data is in another firm's project.</li>
+      <li><strong>Encryption.</strong> All connections use TLS. Google encrypts everything at rest. Keys and sign-in grants your firm adds are sealed with keys in a separate key project we set up for your firm alone; we administer that key project, and section 4 applies to it. Backups are encrypted and signed with keys in that key project.</li>
       <li><strong>Least access.</strong> The engine runs as its own service account with only the permissions it needs. Your account owner is not given control of the project, only what Settings &gt; Firm setup needs (adding the recovery kit and locking backups). Pangur Labs' access is set out in section 4.</li>
       <li><strong>Sign-in.</strong> People at your firm sign in with their Google accounts. Pangur Labs staff accounts use two-step verification.</li>
       <li><strong>Backups.</strong> Backups run every 15 minutes and go to a storage bucket in your project with a retention period, which your firm can lock so nobody, including us, can delete a backup early.</li>
