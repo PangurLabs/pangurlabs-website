@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulting · Pangur Labs</title>
+  <meta name="description" content="Practical AI and technology advice for law firms: technology reviews, MatterSeal setup and custom work, from the engineer who led AI engineering for Microsoft's legal and corporate affairs division.">
+  <link rel="canonical" href="https://pangurlabs.com/consulting/">
+  <meta name="theme-color" content="#2c5b8a" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10161e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../matterseal/img/seal-64.png" type="image/png">
+  <link rel="stylesheet" href="../matterseal/site.css?v=2026-12-09">
+</head>
+<body>
+  <header class="topbar">
+    <div class="inner">
+      <a class="brand" href="../"><img src="../matterseal/img/seal-64.png" alt="" width="34" height="34">MatterSeal</a>
+      <nav aria-label="Page">
+        <a class="hide-small" href="#what">What I do</a>
+        <a class="hide-small" href="#who">Who you work with</a>
+        <a class="button" href="#contact">Send a note</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="band">
+      <div class="inner narrow">
+        <p class="eyebrow">Consulting</p>
+        <h1>Practical AI and technology advice for law firms</h1>
+        <p class="lead">From a senior engineering leader whose most recent role was building AI platforms for Microsoft's legal and corporate affairs division.</p>
+        <p><a class="button" href="#contact">Send a note</a></p>
+      </div>
+    </section>
+
+    <section id="what">
+      <div class="inner narrow">
+        <h2>What I do</h2>
+        <div class="cards">
+          <div class="card"><h3>Technology review</h3><p>Before you buy or build, I check where client files go, who controls access and keys, how AI is used and how citations are checked. You get a written report on the options you are weighing.</p></div>
+          <div class="card"><h3>Build your own tooling</h3><p>I help your firm design and build the tools it needs, or lead the work with your people or your vendors. As an example of what I build, I make MatterSeal, a workflow for law firms on Google Workspace.</p></div>
+          <div class="card"><h3>Ongoing advice</h3><p>A standing block of time each month to talk through technology and AI decisions as they come up.</p></div>
+        </div>
+        <p>Examples: vetting an AI vendor before you sign, checking a system your firm is building, designing an email and court-filing workflow.</p>
+      </div>
+    </section>
+
+    <section id="who">
+      <div class="inner narrow">
+        <h2>Who you work with</h2>
+        <p>Stephen Buckmelter has more than 25 years of engineering experience, including at Sun Microsystems, Oracle, AWS and Microsoft.</p>
+        <p>Most recently he was Senior Director of Engineering at Microsoft, leading an organization that built AI platforms and automation for the Corporate, External and Legal Affairs division, where he also had responsibility for the engineering security and governance program. Before that he led teams in Azure Stack (now Azure Local) focused on CI/CD, compute, and networking for the platform, and earlier he designed, built, and ran large scale distributed systems at AWS. He is based in Seattle.</p>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="inner narrow">
+        <h2>How an engagement starts</h2>
+        <ol>
+          <li>A 30-minute intro call.</li>
+          <li>A short written scope.</li>
+          <li>Work begins.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contact" class="band">
+      <div class="inner narrow">
+        <h2>Send a note</h2>
+        <p class="lead">Tell me what you are building, buying or worried about. I use what you send only to answer you.</p>
+
+        <form id="consulting-form" class="demo-form" method="post" action="/matterseal/demo-request" novalidate>
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+
+          <label for="email">Work email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+
+          <label for="firm">Firm</label>
+          <input id="firm" name="firm" type="text" autocomplete="organization" maxlength="150" required>
+
+          <label for="message">What are you building, buying or worried about?</label>
+          <textarea id="message" name="message" rows="5" maxlength="2000" required></textarea>
+
+          <!-- Leave this empty: it is there to catch programs that fill in every field. -->
+          <div class="demo-trap" aria-hidden="true">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <p id="demo-status" class="demo-status" role="status" aria-live="polite"></p>
+          <p><button id="demo-send" class="button" type="submit">Send</button></p>
+          <noscript><p class="fine">This form needs JavaScript to check that you are a person.</p></noscript>
+        </form>
+
+        <div id="demo-done" class="demo-done" hidden>
+          <h2 tabindex="-1">Thank you</h2>
+          <p class="lead">I have your note and will write to the address you gave.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="inner">
+      <div>
+        <nav aria-label="Policies">
+          <a href="../matterseal/privacy.html">Privacy policy</a>
+          <a href="../matterseal/terms.html">Terms of service</a>
+          <a href="../matterseal/data-processing.html">Data processing agreement</a>
+          <a href="../matterseal/subprocessors.html">Subprocessors</a>
+          <a href="../support.html">Support</a>
+        </nav>
+        <p>Pangur Labs LLC isn't a law firm and doesn't give legal advice.</p>
+      </div>
+      <p>© 2026 Pangur Labs LLC</p>
+    </div>
+  </footer>
+
+  <script>
+  // The service gives a signed token and asks for a small piece of work (find a number that makes a SHA-256 of the
+  // token start with `bits` zero bits), which keeps programs from sending thousands of requests. No third party.
+  (function () {
+    var form = document.getElementById('consulting-form');
+    var statusEl = document.getElementById('demo-status');
+    var send = document.getElementById('demo-send');
+    var challenge = null, loadedAt = Date.now();
+    var fallback = 'Something went wrong. Please try again in a few minutes.';
+
+    function say(text) { statusEl.textContent = text; }
+
+    function getChallenge() {
+      return fetch('/matterseal/demo-challenge', { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('challenge');
+        return r.json();
+      }).then(function (c) { challenge = c; loadedAt = Date.now(); });
+    }
+
+    function leadingZeroBits(bytes) {
+      var n = 0;
+      for (var i = 0; i < bytes.length; i++) {
+        if (bytes[i] === 0) { n += 8; continue; }
+        for (var m = 0x80; m && !(bytes[i] & m); m >>= 1) n++;
+        break;
+      }
+      return n;
+    }
+
+    function solve(token, bits) {
+      var enc = new TextEncoder(), i = 0;
+      return new Promise(function (resolve, reject) {
+        (function step() {
+          var batch = [];
+          for (var k = 0; k < 500; k++, i++) {
+            batch.push(crypto.subtle.digest('SHA-256', enc.encode(token + ':' + i)).then((function (n) {
+              return function (d) { return leadingZeroBits(new Uint8Array(d)) >= bits ? n : -1; };
+            })(i)));
+          }
+          Promise.all(batch).then(function (r) {
+            for (var j = 0; j < r.length; j++) if (r[j] >= 0) return resolve(String(r[j]));
+            if (i > 20000000) return reject(new Error('work'));
+            step();
+          }, reject);
+        })();
+      });
+    }
+
+    function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+    function field(name) { return form.elements[name].value; }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!field('name').trim() || !field('firm').trim() || !field('message').trim() || !form.elements.email.checkValidity() || !field('email').trim()) {
+        say('Please fill in your name, work email, firm and a few words about what you need.');
+        return;
+      }
+      if (!window.crypto || !crypto.subtle) { say(fallback); return; }
+      send.disabled = true;
+      say('Sending…');
+      var ready = challenge ? Promise.resolve() : getChallenge();
+      ready.then(function () {
+        var token = challenge.token;
+        return solve(token, challenge.bits).then(function (nonce) {
+          // The service refuses a token under 3 seconds old.
+          return wait(Math.max(0, 3300 - (Date.now() - loadedAt))).then(function () {
+            return fetch('/matterseal/demo-request', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name: field('name'), email: field('email'), firm: field('firm'), message: field('message'),
+                website: field('website'), kind: 'consulting', token: token, nonce: nonce })
+            });
+          });
+        });
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (body) { return { ok: r.ok, body: body }; });
+      }).then(function (res) {
+        if (res.ok) {
+          form.hidden = true;
+          document.getElementById('demo-done').hidden = false;
+          document.getElementById('demo-done').querySelector('h2').focus();
+          return;
+        }
+        challenge = null;
+        getChallenge().catch(function () {});
+        say(res.body.error || fallback);
+        send.disabled = false;
+      }).catch(function () {
+        challenge = null;
+        say(fallback);
+        send.disabled = false;
+      });
+    });
+
+    getChallenge().catch(function () { /* tried again when the form is sent */ });
+  })();
+  </script>
+</body>
+</html>
