@@ -18,7 +18,7 @@
       <p class="meta">Last updated December 9, 2026 · Draft pending legal review</p>
 
       <p>This list is part of our <a href="data-processing.html">data processing agreement</a>. We'll email each customer's account owner at least 30 days before adding or replacing a subprocessor, and you can object as that agreement explains. If we must add or replace one sooner, to protect your data or keep MatterSeal running, we'll tell you as soon as we can, and you can object in the same way.</p>
-      <p>When we host MatterSeal for your firm, we run it in a Google Cloud project we set up for your firm alone. Pangur Labs' sign-up and sign-in service runs in us-west1 (Oregon) for every firm; it holds account details, not matter records. A subprocessor is a company we use that may process your firm's data on our behalf.</p>
+      <p>When we host MatterSeal for your firm, we run it in dedicated Google Cloud projects set up for your firm alone (one for the engine and data, a separate one for its encryption keys). Pangur Labs' sign-up and sign-in service runs in us-west1 (Oregon) for every firm; it holds account details, not matter records. A subprocessor is a company we use that may process your firm's data on our behalf.</p>
       <h2 id="our-subprocessors">Our subprocessors</h2>
       <div class="table-wrap">
       <table>
@@ -47,19 +47,25 @@
       <td>Anthropic, PBC (Claude)</td>
       <td>The AI service MatterSeal provides, unless your firm uses its own AI, only on matters where AI is turned on</td>
       <td><strong>Filing analysis:</strong> the filing's PDFs and the notice's case details. <strong>Reply drafts</strong>, only after an attorney turns on client replies: the client's email, up to 7 earlier messages in its thread, the matter's details, and your firm's style notes and signature.</td>
+      <td>United States, unless your firm turns on global AI processing. Commercial API; Anthropic doesn't train models on your firm's data.</td>
+      </tr>
+      <tr class="even">
+      <td>Anthropic, PBC (Claude), for our support desk</td>
+      <td>Answers requests you send from the Help panel before a person takes over</td>
+      <td>What you write and attach in the Help panel. Leave client information out where you can.</td>
       <td>United States</td>
       </tr>
       <tr class="even">
       <td>Twilio Inc.</td>
       <td>Sends and receives your firm's texts, only if your firm adds texting</td>
       <td>The phone numbers, words and pictures of each text, and its delivery status. MatterSeal deletes the words and pictures from Twilio once each text is delivered and copied to your firm's project.</td>
-      <td>United States</td>
+      <td>United States (carriers may route a text abroad when the recipient is roaming)</td>
       </tr>
       <tr class="odd">
       <td>Didit (photo ID check)</td>
-      <td>Checks a client's photo ID in the client portal, only on a matter where your firm asks for an ID check, and only after the client agrees</td>
-      <td>A photo of the client's driver's license or passport and a short live selfie. Once Didit decides, MatterSeal asks Didit to erase them, along with the face data and what it read from the ID. Your firm's project keeps only the result.</td>
-      <td>To be confirmed in our agreement with Didit</td>
+      <td>Checks the photo ID of a client or invited portal guest, only when your firm asks and after the person agrees</td>
+      <td>A photo of the client's driver's license or passport and a short live selfie. Once Didit returns its result, MatterSeal instructs Didit to delete the photos, face data and what it read from the ID (Didit's contractual deletion deadline: to be confirmed). Your firm's project keeps only the result.</td>
+      <td>European Union (Ireland), only for an ID check your firm asks for and the person agrees to; the person is told before they agree. [Region to be confirmed with Didit in writing.]</td>
       </tr>
       </tbody>
       </table>
@@ -82,7 +88,7 @@
       <td><strong>Filing analysis:</strong> the filing's PDFs and the notice's case details. <strong>Reply drafts</strong>, only after an attorney turns on client replies: the client's email, up to 7 earlier messages in its thread, the matter's details, and your firm's style notes and signature.</td>
       </tr>
       <tr class="even">
-      <td>Your Google account (Gmail or Google Workspace, Calendar, Drive)</td>
+      <td>Your firm's Google Workspace account (Gmail, Calendar, Drive)</td>
       <td>Always</td>
       <td>This is where your mail, events and documents are kept. MatterSeal reads and organizes them through the MatterSeal Google app you sign in with.</td>
       </tr>
@@ -95,7 +101,7 @@
       </table>
       </div>
       <h2 id="services-pangur-labs-uses-for-its-own-business">Services Pangur Labs uses for its own business</h2>
-      <p>These don't receive your firm's matter data.</p>
+      <p>These don't pull records from your firm's MatterSeal project, though they receive whatever you send us directly.</p>
       <div class="table-wrap">
       <table>
       <thead>
