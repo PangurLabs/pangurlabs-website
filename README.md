@@ -1,6 +1,6 @@
-# pangurlabs.github.io
+# pangurlabs-website
 
-Source for the Pangur Labs LLC website, served by GitHub Pages at
+Source for the Pangur Labs LLC website, served by Firebase Hosting (Google Cloud, project `ms-shared-website`) at
 [pangurlabs.com](https://pangurlabs.com).
 
 Plain static HTML and CSS: no framework, no build step. The only script is the demo form's (`matterseal/demo.html`).
@@ -23,12 +23,13 @@ Plain static HTML and CSS: no framework, no build step. The only script is the d
 | `style.css`    | Shared stylesheet, with automatic dark mode               |
 | `.nojekyll`    | Tells GitHub Pages to serve files as-is, without Jekyll   |
 
-The `CNAME` file is managed by GitHub when the custom domain is set in the
-repository's Pages settings.
+The `CNAME` file is left over from GitHub Pages and is not served.
 
 ## Deploying
 
-Pushes to `main` deploy automatically.
+A pull request gets an unlisted preview link (`.github/workflows/publish.yml`, no key file: Google trusts
+that workflow by repository number). The live site changes only when the `publish` workflow is run by hand on
+`main`; `firebase.json` says what is served. `scripts/verify-hosting.sh <url>` compares every served file with the checkout.
 
 The `matterseal/` pages are generated from the drafts in the project's legal folder
 (`legal/hosted/build-pages.py`, which holds the product name in one place). Edit the drafts and

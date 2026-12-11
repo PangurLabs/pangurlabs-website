@@ -10,6 +10,7 @@ s = s.replace('href="img/', 'href="matterseal/img/').replace('srcset="img/', 'sr
 s = s.replace('href="./"', 'href="./"')
 for page in ("privacy", "terms", "data-processing", "subprocessors", "demo"):
     s = s.replace(f'href="{page}.html', f'href="matterseal/{page}.html')
+s = s.replace('href="../consulting/"', 'href="consulting/"')
 s = s.replace('href="../support.html"', 'href="support.html"').replace('href="../index.html"', 'href="./"')
 s = s.replace('<link rel="icon"', '<link rel="canonical" href="https://pangurlabs.com/">\n  <link rel="icon"', 1)
 (root / "index.html").write_text(s)

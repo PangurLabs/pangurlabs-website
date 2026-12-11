@@ -19,6 +19,7 @@
         <a class="hide-small" href="#features">Features</a>
         <a class="hide-small" href="#security">Security</a>
         <a class="hide-small" href="#google-access">Google access</a>
+        <a class="hide-small" href="consulting/">Consulting</a>
         <a class="button" href="matterseal/demo.html">Ask for a demo</a>
       </nav>
     </div>
@@ -153,6 +154,21 @@
             <p>A monthly subscription. Pangur Labs runs a Google Cloud project for your firm with its hosting costs included (AI use and add-ons are billed separately), or your firm runs MatterSeal in a Google Cloud project it owns and pays Google directly.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="proof">
+      <div class="inner">
+        <p class="eyebrow">Auditability</p>
+        <h2>Records you can check, and a witness outside our own accounts</h2>
+        <p class="lead">Four records answer who did what in your firm, who opened your data from outside it, and what software runs your server. The first is your firm's own log. The other three are kept or published outside Pangur Labs' own accounts.</p>
+        <div class="split">
+          <div><h3>Your firm's audit log</h3><p>What people do in your firm's matters, and every change to who has access, is written to your firm's audit log with who did it and when. Each entry is sealed together with the one before it, so changing, removing or reordering an entry shows, and the app can check the whole chain from the first entry. The log is kept for seven years and your firm can export it at any time.</p></div>
+          <div><h3>An outside copy of the access record</h3><p>Google's records of who opened your firm's database and stored files, and the Google staff access Google reports to us, are copied into a locked log in a second Google organization, on its own domain, where no Pangur Labs account holds a role. No Pangur Labs account can reach it, and its retention lock keeps anyone from shortening or emptying it early. Reads by your firm's own server accounts are left out, since they are the normal work; signed releases guard what runs as your server. Alerts from that organization go to your owner and admins, and turning alerts off on our side does not stop them.</p></div>
+          <div><h3>A fingerprint of each day, in a public log</h3><p>Every night the witness works out a fingerprint of the day's records, signs it with a key that lives only in its own organization, and enters it in Sigstore's public log. For your owner and admins, the desktop and web apps check yesterday's entry directly against that public log and the witness's public key, not through Pangur Labs' servers. If records stopped reaching the witness, or a test read is missing, the app warns you.</p></div>
+          <div><h3>Releases rebuilt outside our accounts</h3><p>Every engine release is signed, written to Sigstore's public log and named by the source commit it was built from. The witness organization then rebuilds each release from that commit in a build step that holds no signing key, and a separate signer countersigns it only when the image Pangur Labs published matches the rebuild, file for file. Your firm can check with its own tools that the software on its server matches a signed release in the public log, and Pangur Labs runs a daily watch for log entries no published release names.</p></div>
+        </div>
+        <p class="fine" style="margin-top:2rem">The witness is there to detect: it keeps its own record and raises the alarm, for firms Pangur Labs hosts. The <a href="matterseal/privacy.html">privacy policy</a> and <a href="matterseal/data-processing.html">data processing agreement</a> set out what we commit to.</p>
       </div>
     </section>
 

@@ -1,12 +1,14 @@
 # Publishes this site to Firebase Hosting (project ms-shared-website, site ms-shared-website-pl).
 # Defined in PangurLabs/matterseal infra/platform/website.tf: Google trusts only this file, by repository
 # number, and no key file exists. A pull request gets an unlisted preview link that expires; the live site changes
-# only when this workflow is run by hand ("Run workflow") on main, in the "live" environment.
+# only on main, in the "live" environment: automatically after each merge to main (push), or by hand ("Run workflow").
 # GitHub Pages keeps serving until the DNS records move; this does not touch it.
 name: publish
 
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       task:
@@ -44,7 +46,7 @@ jobs:
           scripts/verify-hosting.sh "$url" | tee -a "$GITHUB_STEP_SUMMARY"
 
   live:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.task == 'publish'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.task == 'publish'))
     runs-on: ubuntu-latest
     environment: live
     steps:
