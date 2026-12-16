@@ -61,11 +61,11 @@
           <div class="card"><h3>Mail sorted for you</h3><p>Incoming email is sorted and labelled in Gmail, and when someone files a message to its matter, Gmail shows that label too. What MatterSeal can't place goes to a work queue for a person.</p></div>
           <div class="card"><h3>Court deadlines</h3><p>MatterSeal reads court notices, works out the deadlines that follow from the court rules your firm approves, and keeps each one proposed until a person confirms it.</p></div>
           <div class="card"><h3>Import files into matters</h3><p>In the desktop app, bring in files from your computer. Each imported file is checked for viruses and matched to its matter; the sure matches come back ticked, so one press files them.</p></div>
-          <div class="card"><h3>Time and bills</h3><p>Timers and time entries with rates and billing codes, expenses, bills as PDFs sent from your own mailbox, and payments recorded against them.</p></div>
-          <div class="card"><h3>Today and the Queue</h3><p>Each person's hearings, deadlines and items waiting for them, on one page, and an optional weekly docket sign-off.</p></div>
+          <div class="card"><h3>Time and bills</h3><p>Timers and time entries with rates and billing codes, expenses, deterministic pre-send checks on draft bills (duplicates, rate mismatches, budget caps, and quiet-matter balances), bills as PDFs sent from your own mailbox, and payments recorded against them.</p></div>
+          <div class="card"><h3>Today and the Queue</h3><p>Each person's hearings, deadlines, quiet matters you haven't contacted recently, upcoming filing deadlines with no prep activity yet, draft briefs with unchecked citations, and items waiting for them — plus an optional 7:00 AM business-day email digest and weekly docket sign-off.</p></div>
           <div class="card"><h3>Shared mailboxes, handled as a team</h3><p>For an address like info@ that several people watch: who is handling each conversation, whether it is open, waiting on them or done, who is replying right now, and a warning before two people send an answer to the same message. Notes the team writes on a conversation stay inside the firm.</p></div>
-          <div class="card"><h3>A look that suits your office</h3><p>Choose between Counsel, Wax Seal, Safe Harbor, Pleading Paper and a high-contrast look,, in light or dark.</p></div>
-          <div class="card"><h3>Conflict checks</h3><p>Across clients, former and prospective clients, opposing parties and their related companies. MatterSeal shows what it found and why; a lawyer decides.</p></div>
+          <div class="card"><h3>A look that suits your office</h3><p>Choose between Counsel, Wax Seal, Safe Harbor, Pleading Paper and a high-contrast look, in light or dark.</p></div>
+          <div class="card"><h3>Conflict checks</h3><p>Across clients, former and prospective clients, declined intakes, opposing parties, Gmail, and matter Drive documents — with clear partial-coverage notices if Drive files are encrypted or restricted. MatterSeal shows what it found and why; a lawyer decides.</p></div>
         </div>
       </div>
     </section>
@@ -76,7 +76,7 @@
           <div>
             <p class="eyebrow">Court notices</p>
             <h2>Deadlines a person confirms</h2>
-            <p>When a court notice arrives, MatterSeal matches it to its matter and lays out the docket entry, the hearing, the courtroom and the judge. It proposes the deadlines that follow from the court's rules, and each stays marked as proposed until someone at your firm confirms it. A second person can check it again. If a court deadline isn't acknowledged in time, MatterSeal tells the next person on your firm's list.</p>
+            <p>When a court notice arrives, MatterSeal matches it to its matter and lays out the docket entry, the hearing, the courtroom and the judge. It proposes the deadlines that follow from the court's rules, and each stays marked as proposed until someone at your firm confirms it. A second person can check it again. If a court deadline isn't acknowledged in time, MatterSeal tells the next person on your firm's list. For upcoming filing deadlines within seven days, MatterSeal also shows a quiet warning if no recent draft, time entry, or client email has started yet — and can escalate unanswered client messages along your firm's path.</p>
             <p class="fine">Rules are built in for Washington state superior courts, including King County and the deadline to appeal; Oregon and California state trial and appellate courts; the federal district courts in Washington (Western District), Oregon and California (Northern, Central, Eastern and Southern Districts); and the Ninth Circuit. For other courts, MatterSeal still files the notice to its matter, and you enter the deadline yourself.</p>
           </div>
           <figure><picture><source srcset="img/app/court-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/app/court-light.jpg" alt="A court notice in MatterSeal's Queue, matched to its matter, with the docket entry, hearing, courtroom and judge laid out" width="1575" height="1150" loading="lazy"></picture></figure>
@@ -89,7 +89,7 @@
             <p>MatterSeal can summarize a court filing, answer a question about a document beside it, and draft a reply to a client for a lawyer to edit. For each matter, AI is on, asks first, or is off. When you ask AI about a document, you choose which documents to include and see what it will cost. Court filing analysis runs on its own on matters where AI is on; the other automatic AI features and meaning-based search are off until your firm turns them on.</p>
             <ul>
               <li>AI never sends email. A reply it drafts goes out only after someone at your firm approves and sends it (lawyers, unless your firm allows others).</li>
-              <li>MatterSeal picks the case, statute and court rule citations out of a filing by pattern matching, not AI, and lists each with links to look it up in Westlaw, Lexis or Google Scholar. A lawyer checks each one and marks it checked. MatterSeal does not verify that a citation is real or still good law.</li>
+              <li>MatterSeal picks the case, statute and court rule citations out of court filings and draft briefs in your matters' Drive folders by pattern matching, not AI, and lists each with links to look it up in Westlaw, Lexis or Google Scholar. Unchecked and newly added citations stay visible on the matter, Before filing, and Today until a lawyer checks each one. MatterSeal does not verify that a citation is real or still good law.</li>
               <li>MatterSeal provides Claude through Anthropic and bills your firm for what it uses, or your firm can use its own AI, Claude or Gemini through Vertex AI, in its own Google Cloud project (firms that run MatterSeal in their own project can also use their own API keys). You choose the AI version, and can set a monthly AI budget per firm and per person.</li>
             </ul>
           </div>
@@ -138,7 +138,7 @@
               <li>The MatterSeal server, written in Go, runs on Cloud Run in your firm's project and keeps matter records in Firestore.</li>
               <li>It reads and files mail through the Gmail API, and Gmail tells it about new mail through Pub/Sub. It works with events through the Google Calendar API and with documents through the Google Drive API.</li>
               <li>Keys are held in Cloud Key Management Service for your firm alone, and Google sign-in tokens and connection secrets are sealed in Secret Manager.</li>
-              <li>People use MatterSeal in a desktop app or a web browser. With your firm's permission, AI apps such as Claude can connect too, acting only as the person who connected them.</li>
+              <li>People use MatterSeal in a desktop app or a web browser. With your firm's permission, AI apps such as Claude can connect too (including read-only billing and safety-guard checks), acting only as the person who connected them. Your firm's owner can also connect external HTTPS MCP servers for human-initiated lookups in Conflicts, Ask AI, and Skills — with every tool starting off, per-tool confirmation, egress allowlisting, KMS-sealed credentials, and automatic pause if a tool's definition changes.</li>
             </ul>
           </div>
           <div>
