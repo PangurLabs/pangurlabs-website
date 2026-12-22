@@ -29,7 +29,9 @@ The `CNAME` file is left over from GitHub Pages and is not served.
 
 A pull request gets an unlisted preview link (`.github/workflows/publish.yml`, no key file: Google trusts
 that workflow by repository number). The live site changes only when the `publish` workflow is run by hand on
-`main`; `firebase.json` says what is served. `scripts/verify-hosting.sh <url>` compares every served file with the checkout.
+`main`; `firebase.json` says what is served. After changing a page's own script, run `python3 scripts/headers.py --write`: the
+Content-Security-Policy in `firebase.json` names each inline script by its hash, and the publish job stops when they differ.
+`scripts/verify-hosting.sh <url>` compares every served file with the checkout.
 
 The `matterseal/` pages are generated from the drafts in the project's legal folder
 (`legal/hosted/build-pages.py`, which holds the product name in one place). Edit the drafts and
