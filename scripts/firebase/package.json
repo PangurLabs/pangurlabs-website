@@ -1,0 +1,8 @@
+{
+  "name": "website-publisher",
+  "private": true,
+  "description": "The Firebase tool publish.yml deploys the site with, held to one version and its lock file",
+  "dependencies": {
+    "firebase-tools": "14.27.0"
+  }
+}

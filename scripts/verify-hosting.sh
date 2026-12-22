@@ -13,6 +13,11 @@ done < <(find . -type f \( -name '*.html' -o -name '*.css' -o -name '*.png' -o -
 code=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$base/matterseal")
 echo "$code  /matterseal"
 case "$code" in 301*"/matterseal/"|308*"/matterseal/") ;; *) echo "NO REDIRECT /matterseal"; bad=1;; esac
+# The security headers firebase.json sets (scripts/headers.py) reach the reader.
+heads=$(curl -fsSI --retry 3 "$base/index.html" | tr -d '\r')
+for h in content-security-policy x-frame-options x-content-type-options referrer-policy; do
+  grep -qi "^$h: " <<<"$heads" && echo "header  $h" || { echo "NO HEADER $h"; bad=1; }
+done
 # The deploy job's Google sign-in file sits in this folder while it runs (gha-creds-*.json, made by google-github-actions/auth)
 # and was once uploaded with the site: it must not be served.
 while IFS= read -r f; do

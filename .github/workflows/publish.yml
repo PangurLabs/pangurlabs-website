@@ -25,21 +25,28 @@ env:
   PROVIDER: projects/902148155816/locations/global/workloadIdentityPools/github/providers/website-publish
   ACCOUNT: ms-website-publisher@ms-shared-website.iam.gserviceaccount.com
   PROJECT: ms-shared-website
-  FIREBASE_TOOLS: firebase-tools@14
 
 jobs:
   preview:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: google-github-actions/auth@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      # One version of the Firebase tool, every package by the hash in its lock file and no install scripts, put outside the
+      # site's folder and before the Google sign-in exists. To update it: npm install --package-lock-only in scripts/firebase.
+      - name: Install the Firebase tool
+        run: |
+          python3 scripts/headers.py
+          cp -r scripts/firebase "$RUNNER_TEMP/firebase"
+          npm ci --prefix "$RUNNER_TEMP/firebase" --ignore-scripts --no-audit --no-fund
+          echo "$RUNNER_TEMP/firebase/node_modules/.bin" >> "$GITHUB_PATH"
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093  # v3.0.0
         with:
           workload_identity_provider: ${{ env.PROVIDER }}
           service_account: ${{ env.ACCOUNT }}
       - name: Deploy preview channel
         run: |
-          npx --yes "$FIREBASE_TOOLS" hosting:channel:deploy "pr-${{ github.event.number }}" \
+          firebase hosting:channel:deploy "pr-${{ github.event.number }}" \
             --project "$PROJECT" --expires 7d --json | tee preview.json
           url=$(python3 -c 'import json;d=json.load(open("preview.json"));print(list(d["result"].values())[0]["url"])')
           echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"
@@ -50,13 +57,21 @@ jobs:
     runs-on: ubuntu-latest
     environment: live
     steps:
-      - uses: actions/checkout@v4
-      - uses: google-github-actions/auth@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      # One version of the Firebase tool, every package by the hash in its lock file and no install scripts, put outside the
+      # site's folder and before the Google sign-in exists. To update it: npm install --package-lock-only in scripts/firebase.
+      - name: Install the Firebase tool
+        run: |
+          python3 scripts/headers.py
+          cp -r scripts/firebase "$RUNNER_TEMP/firebase"
+          npm ci --prefix "$RUNNER_TEMP/firebase" --ignore-scripts --no-audit --no-fund
+          echo "$RUNNER_TEMP/firebase/node_modules/.bin" >> "$GITHUB_PATH"
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093  # v3.0.0
         with:
           workload_identity_provider: ${{ env.PROVIDER }}
           service_account: ${{ env.ACCOUNT }}
       - name: Deploy live
-        run: npx --yes "$FIREBASE_TOOLS" deploy --only hosting --project "$PROJECT"
+        run: firebase deploy --only hosting --project "$PROJECT"
       - name: Check the live site serves the same files
         run: DEMO_CHECK=1 scripts/verify-hosting.sh https://ms-shared-website-pl.web.app
 
@@ -65,7 +80,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: live
     steps:
-      - uses: google-github-actions/auth@v2
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093  # v3.0.0
         with:
           workload_identity_provider: ${{ env.PROVIDER }}
           service_account: ${{ env.ACCOUNT }}
@@ -86,7 +101,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.task == 'verify-domain'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - name: Check pangurlabs.com and www serve the same files as this checkout, over https
         run: |
           scripts/verify-hosting.sh https://pangurlabs.com
@@ -98,7 +113,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: live
     steps:
-      - uses: google-github-actions/auth@v2
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093  # v3.0.0
         with:
           workload_identity_provider: ${{ env.PROVIDER }}
           service_account: ${{ env.ACCOUNT }}

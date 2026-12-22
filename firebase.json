@@ -33,6 +33,33 @@
           "region": "us-west1"
         }
       }
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-SXU9ukLDwI6OScpYaNm3smyEHTDSXFCPAXrjiWbQeGA=' 'sha256-vZ3W8UIO9DsA/8l3ur+i08SP5co87du0kp/AuCNbCHE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "DENY"
+          },
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          },
+          {
+            "key": "Permissions-Policy",
+            "value": "camera=(), geolocation=(), microphone=(), payment=()"
+          }
+        ]
+      }
     ]
   }
 }
