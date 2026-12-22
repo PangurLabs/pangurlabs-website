@@ -13,6 +13,12 @@ done < <(find . -type f \( -name '*.html' -o -name '*.css' -o -name '*.png' -o -
 code=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$base/matterseal")
 echo "$code  /matterseal"
 case "$code" in 301*"/matterseal/"|308*"/matterseal/") ;; *) echo "NO REDIRECT /matterseal"; bad=1;; esac
+# The deploy job's Google sign-in file sits in this folder while it runs (gha-creds-*.json, made by google-github-actions/auth)
+# and was once uploaded with the site: it must not be served.
+while IFS= read -r f; do
+  code=$(curl -s -o /dev/null -w '%{http_code}' "$base/$(basename "$f")")
+  if [ "$code" = 404 ]; then echo "not served  sign-in file"; else echo "SERVED OR UNKNOWN ($code)  sign-in file"; bad=1; fi
+done < <(find . -maxdepth 1 -name 'gha-creds-*.json')
 # The demo form's service answers through the rewrite (set by publish.yml's live job only: a preview built before the
 # service is deployed would fail it).
 if [ "${DEMO_CHECK:-}" = 1 ]; then
