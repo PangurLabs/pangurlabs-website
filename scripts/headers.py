@@ -28,7 +28,7 @@ def inline_scripts() -> list[str]:
         text = page.read_bytes().decode()
         if re.search(r"<[^>]+\son[a-z]+\s*=", text):
             sys.exit(f"{page.relative_to(ROOT)}: an on...= attribute would be refused by the policy; use addEventListener")
-        for attrs, body in re.findall(r"<script\b([^>]*)>(.*?)</script>", text, re.S | re.I):
+        for attrs, body in re.findall(r"<script\b([^>]*)>(.*?)</script[^>]*>", text, re.S | re.I):
             if not re.search(r"\bsrc\s*=", attrs):
                 found.add("'sha256-" + base64.b64encode(hashlib.sha256(body.encode()).digest()).decode() + "'")
     return sorted(found)
