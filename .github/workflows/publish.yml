@@ -37,6 +37,7 @@ jobs:
       - name: Install the Firebase tool
         run: |
           python3 scripts/headers.py
+          python3 scripts/sync-home.py --check
           cp -r scripts/firebase "$RUNNER_TEMP/firebase"
           npm ci --prefix "$RUNNER_TEMP/firebase" --ignore-scripts --no-audit --no-fund
           echo "$RUNNER_TEMP/firebase/node_modules/.bin" >> "$GITHUB_PATH"
