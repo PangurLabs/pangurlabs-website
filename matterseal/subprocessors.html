@@ -15,7 +15,7 @@
 
     <main>
       <h1>MatterSeal hosted service: subprocessors</h1>
-      <p class="meta">Last updated December 9, 2026 · Draft pending legal review</p>
+      <p class="meta">Last updated December 24, 2026 · Draft pending legal review</p>
 
       <p>This list is part of our <a href="data-processing.html">data processing agreement</a>. We'll email each customer's account owner at least 30 days before adding or replacing a subprocessor, and you can object as that agreement explains. If we must add or replace one sooner, to protect your data or keep MatterSeal running, we'll tell you as soon as we can, and you can object in the same way.</p>
       <p>When we host MatterSeal for your firm, we run it in a Google Cloud project we set up for your firm alone. Pangur Labs' sign-up and sign-in service runs in us-west1 (Oregon) for every firm; it holds account details, not matter records. A subprocessor is a company we use that may process your firm's data on our behalf.</p>
@@ -90,6 +90,16 @@
       <td>Zoom</td>
       <td>Only if you connect your own Zoom app</td>
       <td>The title, time and guests of meetings you create with a Zoom link.</td>
+      </tr>
+      <tr class="even">
+      <td>QuickBooks Online (Intuit) or Xero</td>
+      <td>Only if your firm connects its own QuickBooks Online or Xero company</td>
+      <td>For bills approved from the start date you choose, and their payments and write-offs: the client's name and email address, the matter's number, and each record's number, dates and totals. Never narratives, matter names or payment notes. MatterSeal also reads the company's name, currency and accounts, and the customers and invoices that match, so each record goes to the right place. What it reads from your books is never sent to an AI service.</td>
+      </tr>
+      <tr class="odd">
+      <td>Confido Legal (online payments)</td>
+      <td>Only if your firm connects its own Confido account</td>
+      <td>For a bill you offer for online payment: its number, the amount owed and an anonymous reference for the client, never the client's name, the matter or a narrative. Your client enters their card or bank details on Confido's own page, so MatterSeal never sees them. MatterSeal reads back each payment's amount, date and status, and your firm's account name and the bank accounts it is paid into.</td>
       </tr>
       </tbody>
       </table>
